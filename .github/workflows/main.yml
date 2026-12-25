@@ -22,9 +22,6 @@ jobs:
     concurrency: # A Personal licence has few seats, so runs wait for each other
       group: unity-licence
       queue: max
-    permissions:
-      contents: read
-      checks: write # Test Results
     env: # This program gets the Unity login, so a new version comes only with a reviewed change of both lines
       CLI_VERSION: v0.1.86
       CLI_SHA256: 2f8deb5eca9c6fc372e6453a1939c73cdd62e2b7d14aacf16c3e4f8dcdd717dc
@@ -65,12 +62,13 @@ jobs:
           fi
           rm help.txt
 
-      # The test runner downloads this program and gives it the Unity login, but does not check it.
-      - name: Check the program of the test runner
+      # Not the action game-ci/unity-test-runner: it downloads the same program, but never checks it.
+      - name: Download the test runner
         run: |
-          curl --fail --silent --show-error --location --retry 3 --output cli.tar.gz "https://github.com/game-ci/cli/releases/download/$CLI_VERSION/game-ci-linux-x64.tar.gz"
-          echo "$CLI_SHA256  cli.tar.gz" | sha256sum --check
-          rm cli.tar.gz
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/cli.tar.gz" "https://github.com/game-ci/cli/releases/download/$CLI_VERSION/game-ci-linux-x64.tar.gz"
+          echo "$CLI_SHA256  $RUNNER_TEMP/cli.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/cli"
+          tar -xzf "$RUNNER_TEMP/cli.tar.gz" -C "$RUNNER_TEMP/cli"
 
       - name: Restore Library cache
         uses: actions/cache@v6
@@ -92,19 +90,18 @@ jobs:
 
       - name: Run TestFramework
         id: unity-test-runner
-        uses: game-ci/unity-test-runner@bc6f9fd0366fedf9f18b938c5e7a8e9d9714269a # v4.4.1
         env:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          cliVersion: ${{ env.CLI_VERSION }}
-          customImage: unity-without-tokens # Built above, hides access tokens in the log
-          testMode: all
-          githubToken: ${{ github.token }}
-          checkName: Test Results
-          coverageOptions: 'generateHtmlReport;generateHtmlReportHistory;generateBadgeReport;generateAdditionalMetrics;generateTestReferences;assemblyFilters:+UnityUtils'
+        # The image is built above and hides access tokens in the log
+        run: >
+          "$RUNNER_TEMP/cli/game-ci" test --docker --dockerShmSize=1025m --engine=unity
+          --customImage=unity-without-tokens
+          "--testPlatforms=playmode;editmode;COMBINE_RESULTS"
+          --artifactsPath=artifacts
+          "--coverageOptions=generateHtmlReport;generateHtmlReportHistory;generateBadgeReport;generateAdditionalMetrics;generateTestReferences;assemblyFilters:+UnityUtils"
 
-      - name: Show failed tests # The runner creates no Test Results check when a test fails
+      - name: Show failed tests
         if: failure() && steps.unity-test-runner.outcome == 'failure'
         shell: python
         run: |
@@ -129,7 +126,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: Test results
-          path: ${{ steps.unity-test-runner.outputs.artifactsPath }}
+          path: artifacts
 
       - name: Check CodeCoverage results
         run: test -s CodeCoverage/Report/index.html && test -s CodeCoverage/Report/badge_combined.svg
@@ -138,7 +135,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: CodeCoverage results
-          path: ${{ steps.unity-test-runner.outputs.coveragePath }}
+          path: CodeCoverage
           if-no-files-found: error
 
   deployCodeCoverageResults: # Job 2

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Runs the Unity editor. When it gets the login, hides the access tokens that it prints:
-# the test runner returns the Unity seat through the editor, and logs of a public repository are public.
-[[ " $* " == *" -username "* ]] || exec unity-editor-original "$@"
+# Runs the Unity editor. Logs of a public repository are public, so the editor that runs the project's code
+# does not get the login at all, and the one that gets it to return the Unity seat has its access tokens hidden.
+[[ " $* " == *" -username "* ]] || exec env -u UNITY_EMAIL -u UNITY_PASSWORD unity-editor-original "$@"
 
 # A file instead of a pipe: a pipe would wait for programs that Unity leaves running.
 log="$(mktemp)"
