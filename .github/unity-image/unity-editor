@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Runs the Unity editor. Logs of a public repository are public, so the editor that runs the project's code
-# does not get the login at all, and the one that gets it to return the Unity seat has its access tokens hidden.
+# Runs the Unity editor and keeps the Unity login and its access tokens out of the logs, which are public.
+# This is no protection against the project's own code: it runs in the same container as the login.
+# Only people who can push to this repository get that far. Pull requests from forks run without the login.
 [[ " $* " == *" -username "* ]] || exec env -u UNITY_EMAIL -u UNITY_PASSWORD unity-editor-original "$@"
 
 # A file instead of a pipe: a pipe would wait for programs that Unity leaves running.
