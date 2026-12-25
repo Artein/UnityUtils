@@ -148,6 +148,9 @@ jobs:
     name: Deploy CodeCoverage results
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    concurrency: # One at a time, so that an older run never publishes after a newer one
+      group: coverage
+      queue: max
     permissions:
       contents: write # Pushes to gh-pages
     steps:
