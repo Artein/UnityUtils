@@ -7,9 +7,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }} # A manual run must not replace a waiting push, which publishes the coverage
-  cancel-in-progress: false # A cancelled run may not give its Unity seat back. A waiting run is still replaced by a newer one
+concurrency: # Only a newer push to the same pull request replaces a waiting run. All other runs wait for their turn at the Unity seat
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: false # A cancelled run may not give its Unity seat back
 
 permissions:
   contents: read
@@ -112,13 +112,17 @@ jobs:
                   if test.get("result") == "Failed":
                       print(f"::error title=Failed test::{escape(test.get('fullname'))}%0A{escape(test.findtext('failure/message') or '')}")
 
-      - name: Check that tests ran # A run without tests is green too
+      - name: Check the test results # Unity can end without an error when no test ran, or when a whole group failed after its tests
         shell: python
         run: |
           import glob, sys, xml.etree.ElementTree as ET
-          results = [test.get("result") for path in glob.glob("artifacts/**/*.xml", recursive=True) for test in ET.parse(path).iter("test-case")]
-          print(f"{len(results)} tests, {results.count('Passed')} passed")
-          if results.count("Passed") == 0:
+          results = [node for path in glob.glob("artifacts/**/*.xml", recursive=True) for node in ET.parse(path).iter() if node.get("result")]
+          passed = [node for node in results if node.tag == "test-case" and node.get("result") == "Passed"]
+          failed = [node.get("fullname") or node.tag for node in results if node.get("result").startswith("Failed")]
+          print(f"{len(passed)} tests passed")
+          if failed:
+              sys.exit(f"::error title=Failed tests::{', '.join(failed)}")
+          if not passed:
               sys.exit("::error title=No tests::No test ran")
 
       - name: Upload TestFramework results
