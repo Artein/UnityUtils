@@ -47,6 +47,37 @@ namespace State
             locker.IsLocked.Should().Be(true);
         }
         
+        [Test] public void Unlocked_AfterAllLockHandles_AreReleased()
+        {
+            var locker = new Locker(false);
+            var firstHandle = locker.Lock();
+            var secondHandle = locker.Lock();
+            firstHandle.Dispose();
+            secondHandle.Dispose();
+
+            locker.IsLocked.Should().Be(false);
+        }
+        
+        [Test] public void Unlocked_AfterLockingAgain_AndReleasing()
+        {
+            var locker = new Locker(false);
+            locker.Lock().Dispose();
+            locker.Lock().Dispose();
+
+            locker.IsLocked.Should().Be(false);
+        }
+        
+        [Test] public void ReleasingSameLockHandleTwice_DoesNotRelease_OtherLock()
+        {
+            var locker = new Locker(false);
+            var firstHandle = locker.Lock();
+            var _ = locker.Lock();
+            firstHandle.Dispose();
+            firstHandle.Dispose();
+
+            locker.IsLocked.Should().Be(true);
+        }
+        
         [Test] public void After_Reset_MimicsCreationState_WithBeingLockedByDefault()
         {
             var locker = new Locker(true);
