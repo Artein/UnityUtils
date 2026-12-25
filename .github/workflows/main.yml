@@ -42,20 +42,24 @@ jobs:
       - name: Make room for Unity
         run: sudo rm -rf /usr/local/lib/android /opt/ghc /usr/share/swift
 
-      # An old licensing client makes the test runner sign in through the editor, which prints an access token.
-      # Logs of a public repository are public, so stop before the login is used.
-      - name: Check that Unity can sign in safely
+      - name: Build the Unity image that hides access tokens
         run: |
           version="$(sed -n 's/^m_EditorVersion: //p' ProjectSettings/ProjectVersion.txt)"
-          image="unityci/editor:ubuntu-$version-base-4"
-          docker pull --quiet "$image"
-          docker run --rm "$image" /opt/unity/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client --help > help.txt 2>&1 || true
+          if ! grep -qF "ubuntu-$version-base" .github/unity-image/Dockerfile; then
+            echo "::error title=Wrong Unity image::The project needs Unity $version. Change the version and the digest in .github/unity-image/Dockerfile."
+            exit 1
+          fi
+          docker build --quiet --tag unity-without-tokens .github/unity-image
+
+      # An old licensing client makes the test runner sign in through the editor, so stop before the login is used.
+      - name: Check that Unity can sign in safely
+        run: |
+          docker run --rm unity-without-tokens /opt/unity/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client --help > help.txt 2>&1 || true
           if ! grep -q -- '--include-personal' help.txt; then
-            echo "::error title=Unsafe Unity version::Unity $version cannot sign in without printing an access token. The tests did not run."
+            echo "::error title=Unsafe Unity version::This Unity version signs in through the editor. The tests did not run."
             exit 1
           fi
           rm help.txt
-          docker build --quiet --build-arg IMAGE="$image" --tag unity-without-tokens .github/unity-image
 
       - name: Restore Library cache
         uses: actions/cache@v6
