@@ -9,7 +9,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false # A cancelled run may not give its Unity seat back. A waiting run is still replaced by a newer one
 
 permissions:
   contents: read
@@ -51,9 +51,10 @@ jobs:
           ref: gh-pages
           path: gh-pages
 
-      - name: Move CodeCoverage directory to the root # It will be updated with new results and create coverage history
+      - name: Restore CodeCoverage history # Only the history, so that an old report never looks like a new one
         run: |
-          mv gh-pages/CodeCoverage .
+          mkdir CodeCoverage
+          mv gh-pages/CodeCoverage/Report-history CodeCoverage/
           rm -rf gh-pages
 
       - name: Run TestFramework
@@ -87,6 +88,9 @@ jobs:
           name: Test results
           path: ${{ steps.unity-test-runner.outputs.artifactsPath }}
 
+      - name: Check CodeCoverage results
+        run: test -s CodeCoverage/Report/index.html && test -s CodeCoverage/Report/badge_combined.svg
+
       - name: Upload CodeCoverage results
         uses: actions/upload-artifact@v7
         with:
@@ -107,6 +111,9 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: gh-pages
+
+      - name: Remove old CodeCoverage results
+        run: rm -rf CodeCoverage
 
       - name: Download CodeCoverage results
         uses: actions/download-artifact@v8
