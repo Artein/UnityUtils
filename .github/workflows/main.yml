@@ -100,6 +100,15 @@ jobs:
                   if test.get("result") == "Failed":
                       print(f"::error title=Failed test::{escape(test.get('fullname'))}%0A{escape(test.findtext('failure/message') or '')}")
 
+      - name: Check that tests ran # A run without tests is green too
+        shell: python
+        run: |
+          import glob, sys, xml.etree.ElementTree as ET
+          results = [test.get("result") for path in glob.glob("artifacts/**/*.xml", recursive=True) for test in ET.parse(path).iter("test-case")]
+          print(f"{len(results)} tests, {results.count('Passed')} passed")
+          if results.count("Passed") == 0:
+              sys.exit("::error title=No tests::No test ran")
+
       - name: Upload TestFramework results
         if: always() && steps.unity-test-runner.outcome != 'skipped'
         uses: actions/upload-artifact@v7
