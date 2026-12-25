@@ -48,7 +48,6 @@ jobs:
         run: |
           version="$(sed -n 's/^m_EditorVersion: //p' ProjectSettings/ProjectVersion.txt)"
           image="unityci/editor:ubuntu-$version-base-4"
-          echo "UNITY_IMAGE=$image" >> "$GITHUB_ENV"
           docker pull --quiet "$image"
           docker run --rm "$image" /opt/unity/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client --help > help.txt 2>&1 || true
           if ! grep -q -- '--include-personal' help.txt; then
@@ -56,6 +55,7 @@ jobs:
             exit 1
           fi
           rm help.txt
+          docker build --quiet --build-arg IMAGE="$image" --tag unity-without-tokens .github/unity-image
 
       - name: Restore Library cache
         uses: actions/cache@v6
@@ -83,7 +83,7 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           cliVersion: v0.1.86 # This program gets the Unity login, so a new version comes only with a reviewed change
-          customImage: ${{ env.UNITY_IMAGE }}
+          customImage: unity-without-tokens # Built above, hides access tokens in the log
           testMode: all
           githubToken: ${{ github.token }}
           checkName: Test Results
@@ -135,21 +135,32 @@ jobs:
     permissions:
       contents: write # Pushes to gh-pages
     steps:
+      - name: Is this still the newest commit? # An old run that is repeated must not replace newer results
+        id: newest
+        run: |
+          newest="$(git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" refs/heads/main | cut -f1)"
+          test -n "$newest"
+          if [ "$newest" = "$GITHUB_SHA" ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; else echo "::notice::main has a newer commit, so nothing is published"; fi
+
       - name: Checkout gh-pages branch
+        if: steps.newest.outputs.yes
         uses: actions/checkout@v7
         with:
           ref: gh-pages
 
       - name: Remove old CodeCoverage results # But keep the history, which a newer run may have extended
+        if: steps.newest.outputs.yes
         run: find CodeCoverage -mindepth 1 -maxdepth 1 ! -name Report-history -exec rm -rf {} +
 
       - name: Download CodeCoverage results
+        if: steps.newest.outputs.yes
         uses: actions/download-artifact@v8
         with:
           name: CodeCoverage results
           path: CodeCoverage
 
       - name: Commit CodeCoverage results
+        if: steps.newest.outputs.yes
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -159,6 +170,7 @@ jobs:
           git push
 
       - name: Deploy CodeCoverage SVG badge to Gist
+        if: steps.newest.outputs.yes
         uses: exuanbo/actions-deploy-gist@47697fceaeea2006a90594ee24eb9cd0a1121ef8 # v1.1.4
         with:
           token: ${{ secrets.GIST_TOKEN }}

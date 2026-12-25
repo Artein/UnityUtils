@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Runs the Unity editor and hides access tokens in what it prints.
+# The test runner returns the Unity seat through the editor, and logs of a public repository are public.
+set -o pipefail
+unity-editor-original "$@" 2>&1 | sed -u -E '/access token is unavailable/I! s/(access token)[ :].*/\1 (hidden)/I'
