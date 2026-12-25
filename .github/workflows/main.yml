@@ -54,7 +54,7 @@ jobs:
       - name: Restore CodeCoverage history # Only the history, so that an old report never looks like a new one
         run: |
           mkdir CodeCoverage
-          mv gh-pages/CodeCoverage/Report-history CodeCoverage/
+          if [ -d gh-pages/CodeCoverage/Report-history ]; then mv gh-pages/CodeCoverage/Report-history CodeCoverage/; fi
           rm -rf gh-pages
 
       - name: Run TestFramework
@@ -112,8 +112,8 @@ jobs:
         with:
           ref: gh-pages
 
-      - name: Remove old CodeCoverage results
-        run: rm -rf CodeCoverage
+      - name: Remove old CodeCoverage results # But keep the history, which a newer run may have extended
+        run: find CodeCoverage -mindepth 1 -maxdepth 1 ! -name Report-history -exec rm -rf {} +
 
       - name: Download CodeCoverage results
         uses: actions/download-artifact@v8
