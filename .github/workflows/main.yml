@@ -25,6 +25,9 @@ jobs:
     permissions:
       contents: read
       checks: write # Test Results
+    env: # This program gets the Unity login, so a new version comes only with a reviewed change of both lines
+      CLI_VERSION: v0.1.86
+      CLI_SHA256: 2f8deb5eca9c6fc372e6453a1939c73cdd62e2b7d14aacf16c3e4f8dcdd717dc
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -44,12 +47,13 @@ jobs:
 
       - name: Build the Unity image that hides access tokens
         run: |
-          version="$(sed -n 's/^m_EditorVersion: //p' ProjectSettings/ProjectVersion.txt)"
-          if ! grep -qF "ubuntu-$version-base" .github/unity-image/Dockerfile; then
-            echo "::error title=Wrong Unity image::The project needs Unity $version. Change the version and the digest in .github/unity-image/Dockerfile."
+          docker build --quiet --tag unity-without-tokens .github/unity-image
+          project="$(sed -n 's/^m_EditorVersion: //p' ProjectSettings/ProjectVersion.txt)"
+          image="$(docker run --rm unity-without-tokens cat /opt/unity/version)"
+          if [ "$project" != "$image" ]; then
+            echo "::error title=Wrong Unity image::The project needs Unity $project, but the image has $image. Change the version and the digest in .github/unity-image/Dockerfile."
             exit 1
           fi
-          docker build --quiet --tag unity-without-tokens .github/unity-image
 
       # An old licensing client makes the test runner sign in through the editor, so stop before the login is used.
       - name: Check that Unity can sign in safely
@@ -60,6 +64,13 @@ jobs:
             exit 1
           fi
           rm help.txt
+
+      # The test runner downloads this program and gives it the Unity login, but does not check it.
+      - name: Check the program of the test runner
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --output cli.tar.gz "https://github.com/game-ci/cli/releases/download/$CLI_VERSION/game-ci-linux-x64.tar.gz"
+          echo "$CLI_SHA256  cli.tar.gz" | sha256sum --check
+          rm cli.tar.gz
 
       - name: Restore Library cache
         uses: actions/cache@v6
@@ -86,7 +97,7 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
-          cliVersion: v0.1.86 # This program gets the Unity login, so a new version comes only with a reviewed change
+          cliVersion: ${{ env.CLI_VERSION }}
           customImage: unity-without-tokens # Built above, hides access tokens in the log
           testMode: all
           githubToken: ${{ github.token }}
