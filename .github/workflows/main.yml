@@ -19,6 +19,9 @@ jobs:
     name: Run all tests # The protection of the main branch requires this name
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    concurrency: # A Personal licence has few seats, so runs wait for each other
+      group: unity-licence
+      queue: max
     permissions:
       contents: read
       checks: write # Test Results
@@ -60,10 +63,22 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
+          cliVersion: v0.1.86 # This program gets the Unity login, so a new version comes only with a reviewed change
           testMode: all
           githubToken: ${{ github.token }}
           checkName: Test Results
           coverageOptions: 'generateHtmlReport;generateHtmlReportHistory;generateBadgeReport;generateAdditionalMetrics;generateTestReferences;assemblyFilters:+UnityUtils'
+
+      - name: Show failed tests # The runner creates no Test Results check when a test fails
+        if: failure() && steps.unity-test-runner.outcome == 'failure'
+        shell: python
+        run: |
+          import glob, xml.etree.ElementTree as ET
+          escape = lambda text: text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          for path in glob.glob("artifacts/**/*.xml", recursive=True):
+              for test in ET.parse(path).iter("test-case"):
+                  if test.get("result") == "Failed":
+                      print(f"::error title=Failed test::{escape(test.get('fullname'))}%0A{escape(test.findtext('failure/message') or '')}")
 
       - name: Upload TestFramework results
         if: always() && steps.unity-test-runner.outcome != 'skipped'
