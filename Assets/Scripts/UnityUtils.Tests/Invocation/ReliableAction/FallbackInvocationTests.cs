@@ -9,11 +9,14 @@ namespace Invocation.ReliableAction
 {
     [TestFixture] public class FallbackInvocationTests
     {
-        private IReliableActionsStorage _cleanupStorage;
+        [SetUp] public void SetUp()
+        {
+            ReliableActionsSaves.Delete();
+        }
 
         [TearDown] public void TearDown()
         {
-            _cleanupStorage.Clear();
+            ReliableActionsSaves.Delete();
         }
         
         [Test] public void FallbackInvocation_Performs()
@@ -30,9 +33,9 @@ namespace Invocation.ReliableAction
             
             { // Consecutive "app run"
                 var testsModel = new TestsModel();
-                _cleanupStorage = new ReliableActionsStorage();
-                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, _cleanupStorage);
-                var fallbackInvoker = new TestsFallbackInvoker(_cleanupStorage, fallbackInstantiator);
+                var storage = new ReliableActionsStorage();
+                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
+                var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
 
                 fallbackInvoker.Invoke();
 
@@ -55,9 +58,9 @@ namespace Invocation.ReliableAction
             
             { // Consecutive "app run"
                 var testsModel = new TestsModel();
-                _cleanupStorage = new ReliableActionsStorage();
-                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, _cleanupStorage);
-                var fallbackInvoker = new TestsFallbackInvoker(_cleanupStorage, fallbackInstantiator);
+                var storage = new ReliableActionsStorage();
+                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
+                var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
 
                 fallbackInvoker.Invoke();
 
@@ -81,9 +84,9 @@ namespace Invocation.ReliableAction
             { // Consecutive "app run"
                 var countChanges = new List<int>(2);
                 var testsModel = new TestsModel();
-                _cleanupStorage = new ReliableActionsStorage();
-                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, _cleanupStorage);
-                var fallbackInvoker = new TestsFallbackInvoker(_cleanupStorage, fallbackInstantiator);
+                var storage = new ReliableActionsStorage();
+                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
+                var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
 
                 void CountChanged(int count) => countChanges.Add(count);
                 testsModel.CountChanged += CountChanged;
@@ -112,9 +115,9 @@ namespace Invocation.ReliableAction
 
             { // Consecutive "app run"
                 var testsModel = new TestsModel();
-                _cleanupStorage = new ReliableActionsStorage();
-                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, _cleanupStorage);
-                var fallbackInvoker = new TestsFallbackInvoker(_cleanupStorage, fallbackInstantiator);
+                var storage = new ReliableActionsStorage();
+                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
+                var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
 
                 Action action = () => { fallbackInvoker.Invoke(); };
 
@@ -153,10 +156,10 @@ namespace Invocation.ReliableAction
             
             { // Consecutive "app run"
                 var testsModel = new TestsModel();
-                _cleanupStorage = new ReliableActionsStorage();
-                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, _cleanupStorage);
+                var storage = new ReliableActionsStorage();
+                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
                 
-                var fallbackInvoker = new TestsFallbackInvoker(_cleanupStorage, fallbackInstantiator);
+                var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
                 fallbackInvoker.Invoke();
 
                 testsModel.Count.Should().Be(1);

@@ -15,6 +15,7 @@ namespace Invocation.ReliableAction
 
         [SetUp] public void OnSetUp()
         {
+            ReliableActionsSaves.Delete();
             _storage = new ReliableActionsStorage();
             _invoker = Substitute.For<IFallbackInvoker>();
             _testsModel = new TestsModel();
@@ -23,7 +24,7 @@ namespace Invocation.ReliableAction
 
         [TearDown] public void OnTearDown()
         {
-            _storage.Clear();
+            ReliableActionsSaves.Delete();
         }
         
         [Test] public void ReliableActionsStorage_ContainsReliableAction_AfterItWasCreated()
