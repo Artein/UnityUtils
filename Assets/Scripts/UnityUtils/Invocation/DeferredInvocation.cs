@@ -11,8 +11,8 @@ namespace UnityUtils.Invocation
         private IDisposable _actionHandle;
 #if UU_DI_STACKTRACE
         private readonly string _stackTraceOnCreation;
-#endif 
-        
+#endif
+
         // Invocation is locked by default at creation. Call Dispose() to unlock
         public DeferredInvocation(Action action)
         {

@@ -9,13 +9,13 @@ namespace UnityUtils.Notification
         // This fires event with False. When the user switches back to the Unity application, the event fires with True.
         // [Android] fires False, when the on-screen keyboard is enabled. If "Home" pressed during keyboard is enabled this event is not called
         event AppFocusChangedEventHandler ApplicationFocusChanged;
-        
+
         // Event with True means that the game is not active.
         // [Editor] fire False when the game is running normally in the editor. If an editor window such as the Inspector is chosen the game is paused
         // and event fires True. When the game window is selected and active the event fires False. 
         // [Android] fires True, when "Home" button is pressed at the moment the keyboard is enabled
         event AppPauseStateChangedEventHandler ApplicationPauseStateChanged;
-        
+
         // [Editor] Fires when playmode is stopped.
         // [Mobile] If the user suspends your application, the operating system can quit the application to free up resources.
         // In this case, depending on the operating system, Unity might be unable to fire this event.
@@ -30,6 +30,7 @@ namespace UnityUtils.Notification
         bool IsQuitting { get; }
 
         delegate void AppFocusChangedEventHandler(bool hasFocus);
+
         delegate void AppPauseStateChangedEventHandler(bool isPaused);
     }
 }

@@ -11,10 +11,10 @@ namespace UnityUtils.Extensions
             {
                 throw new ArgumentNullException(nameof(list));
             }
-            
-            int count = list.Count;
 
-            for (int i = 0; i < count / 2; i++)
+            var count = list.Count;
+
+            for (var i = 0; i < count / 2; i++)
             {
                 var j = count - i - 1;
                 (list[i], list[j]) = (list[j], list[i]);
@@ -33,10 +33,12 @@ namespace UnityUtils.Extensions
                 throw new ArgumentOutOfRangeException(nameof(size), size, $"{nameof(size)} must be a positive number");
             }
 
-            int count = list.Count;
+            var count = list.Count;
+
             if (count < size)
             {
-                int capacity = list.Capacity;
+                var capacity = list.Capacity;
+
                 if (capacity < size)
                 {
                     list.Capacity = Math.Max(size, capacity * 2);

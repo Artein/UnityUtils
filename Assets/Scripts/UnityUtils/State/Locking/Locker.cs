@@ -12,14 +12,14 @@ namespace UnityUtils.State.Locking
         private int _locksCount;
 
         public bool IsLocked => _locksCount > 0;
-        
+
         public Locker(bool lockedByDefault = true)
         {
             _lockedByDefault = lockedByDefault;
-            
+
             _locksCount = _lockedByDefault ? 1 : 0;
         }
-    
+
         public IDisposable Lock()
         {
             _locksCount += 1;
@@ -33,19 +33,20 @@ namespace UnityUtils.State.Locking
             _locksCount = _lockedByDefault ? 1 : 0;
             _reincarnation += 1;
         }
-    
+
         public void Dispose()
         {
             if (!_isDisposed)
             {
                 _isDisposed = true;
+
                 if (_lockedByDefault)
                 {
                     Unlock(_reincarnation);
                 }
             }
         }
-    
+
         private void Unlock(int reincarnation)
         {
             if (reincarnation != _reincarnation)
@@ -54,7 +55,7 @@ namespace UnityUtils.State.Locking
                 // This is rare case when somebody Locked this and has not freed DisposableHandle, but Locker was Reset after that
                 return;
             }
-            
+
             Assert.IsTrue(_locksCount >= 1);
             _locksCount -= 1;
         }

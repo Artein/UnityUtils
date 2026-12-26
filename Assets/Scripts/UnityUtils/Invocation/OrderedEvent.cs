@@ -6,8 +6,7 @@ using UnityEngine.TestTools;
 
 namespace UnityUtils.Invocation
 {
-    [DebuggerTypeProxy(typeof(DebuggerProxy))]
-    [DebuggerDisplay("SubscribersCount: {_orderedActions.Count}")]
+    [DebuggerTypeProxy(typeof(DebuggerProxy)), DebuggerDisplay("SubscribersCount: {_orderedActions.Count}")]
     public class OrderedEvent
     {
         private readonly List<KeyValuePair<int, Action>> _orderedActions = new();
@@ -26,7 +25,7 @@ namespace UnityUtils.Invocation
 
         public void Fire()
         {
-            for (int i = 0; i < _orderedActions.Count; i++)
+            for (var i = 0; i < _orderedActions.Count; i++)
             {
                 var pair = _orderedActions[i];
                 var action = pair.Value;
@@ -49,7 +48,8 @@ namespace UnityUtils.Invocation
             }
         }
 
-#region DebuggerProxy
+        #region DebuggerProxy
+
         [ExcludeFromCoverage]
         private class DebuggerProxy
         {
@@ -61,7 +61,8 @@ namespace UnityUtils.Invocation
                 get
                 {
                     var result = new KeyValuePair<int, string>[_orderedEvent._orderedActions.Count];
-                    for (int i = 0; i < _orderedEvent._orderedActions.Count; i++)
+
+                    for (var i = 0; i < _orderedEvent._orderedActions.Count; i++)
                     {
                         var (order, action) = _orderedEvent._orderedActions[i];
                         result[i] = new KeyValuePair<int, string>(order, $"'{action.Target}___{action.Method}'");
@@ -76,6 +77,7 @@ namespace UnityUtils.Invocation
                 _orderedEvent = orderedEvent;
             }
         }
-#endregion DebuggerProxy
+
+        #endregion DebuggerProxy
     }
 }

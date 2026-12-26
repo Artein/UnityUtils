@@ -7,7 +7,8 @@ using UnityUtils.UnityApi;
 
 namespace Invocation.ReliableAction
 {
-    [TestFixture] public class StorageTests
+    [TestFixture]
+    public class StorageTests
     {
         private IPlayerPrefsUnityApi _playerPrefs;
         private IReliableActionsStorage _storage;
@@ -15,7 +16,8 @@ namespace Invocation.ReliableAction
         private TestsModel _testsModel;
         private IReliableActionFallbackInstantiator _fallbackInstantiator;
 
-        [SetUp] public void OnSetUp()
+        [SetUp]
+        public void OnSetUp()
         {
             _playerPrefs = new InMemoryPlayerPrefsUnityApi();
             _storage = new ReliableActionsStorage(_playerPrefs);
@@ -24,14 +26,16 @@ namespace Invocation.ReliableAction
             _fallbackInstantiator = new TestsReliableActionFallbackInstantiator(_testsModel, _storage);
         }
 
-        [Test] public void ReliableActionsStorage_ContainsReliableAction_AfterItWasCreated()
+        [Test]
+        public void ReliableActionsStorage_ContainsReliableAction_AfterItWasCreated()
         {
             var reliableAction = new TestsModel_IncrementCounter_ReliableAction(_testsModel, _storage, _invoker);
 
             _storage.NewActions.Should().ContainSingle(a => a.Equals(reliableAction));
         }
 
-        [Test] public void ReliableActionsStorage_ContainsNoReliableAction_AfterItWasInvoked()
+        [Test]
+        public void ReliableActionsStorage_ContainsNoReliableAction_AfterItWasInvoked()
         {
             var action = new TestsModel_IncrementCounter_ReliableAction(_testsModel, _storage, _invoker);
             action.TryInvoke();
@@ -39,7 +43,8 @@ namespace Invocation.ReliableAction
             _storage.NewActions.Should().BeEmpty();
         }
 
-        [Test] public void ReliableActionsStorage_ContainsNoReliableAction_AfterItWasCancelled()
+        [Test]
+        public void ReliableActionsStorage_ContainsNoReliableAction_AfterItWasCancelled()
         {
             var action = new TestsModel_IncrementCounter_ReliableAction(_testsModel, _storage, _invoker);
             action.Cancel();
@@ -47,7 +52,8 @@ namespace Invocation.ReliableAction
             _storage.NewActions.Should().BeEmpty();
         }
 
-        [Test] public void ReliableActionsStorage_TakeMethod_ReturnsAllActions_WithPassedFallbackInvoker()
+        [Test]
+        public void ReliableActionsStorage_TakeMethod_ReturnsAllActions_WithPassedFallbackInvoker()
         {
             var invoker2 = Substitute.For<IFallbackInvoker>();
             var action = new TestsModel_IncrementCounter_ReliableAction(_testsModel, _storage, _invoker);
@@ -63,7 +69,8 @@ namespace Invocation.ReliableAction
                 .And.NotContain(action2);
         }
 
-        [Test] public void ReliableActionsStorage_HasNoActions_After_TakeMethod_WithPassedFallbackInvoker()
+        [Test]
+        public void ReliableActionsStorage_HasNoActions_After_TakeMethod_WithPassedFallbackInvoker()
         {
             var invoker2 = Substitute.For<IFallbackInvoker>();
             var action = new TestsModel_IncrementCounter_ReliableAction(_testsModel, _storage, _invoker);
@@ -79,11 +86,12 @@ namespace Invocation.ReliableAction
                 .And.NotContain(action3);
         }
 
-        [Test] public void ReliableActionsStorage_Remove_Method_ReturnsFalse_WhenNothingWasRemoved()
+        [Test]
+        public void ReliableActionsStorage_Remove_Method_ReturnsFalse_WhenNothingWasRemoved()
         {
             var secondStorage = new ReliableActionsStorage(_playerPrefs);
             var actionFromSecondStorage = new TestsModel_IncrementCounter_ReliableAction(_testsModel, secondStorage, _invoker);
-            
+
             var wasRemoved = _storage.Remove(actionFromSecondStorage);
 
             wasRemoved.Should().Be(false);

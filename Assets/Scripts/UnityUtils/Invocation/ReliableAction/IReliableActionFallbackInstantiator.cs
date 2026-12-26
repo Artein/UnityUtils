@@ -7,6 +7,7 @@ namespace UnityUtils.Invocation.ReliableAction
     // For example, to instantiate an Action with custom arguments or via Zenject instantiation
     public interface IReliableActionFallbackInstantiator
     {
-        [NotNull] IReliableAction Instantiate(Type type);
+        [NotNull]
+        IReliableAction Instantiate(Type type);
     }
 }

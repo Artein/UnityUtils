@@ -11,20 +11,20 @@ namespace UnityUtils.Extensions
             {
                 throw new NotSupportedException("Range must be closed");
             }
-            
+
             return new IntEnumerator(range.Start.Value, range.End.Value);
         }
 
         public static IntEnumerator GetEnumerator(this int count)
         {
-            return new IntEnumerator(0, count);
+            return new IntEnumerator(start: 0, count);
         }
 
         public ref struct IntEnumerator
         {
             private readonly int _end;
             private readonly int _step;
-            
+
             public IntEnumerator(int start, int end)
             {
                 _step = start <= end ? 1 : -1;

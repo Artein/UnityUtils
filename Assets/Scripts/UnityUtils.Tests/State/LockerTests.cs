@@ -4,31 +4,36 @@ using UnityUtils.State.Locking;
 
 namespace State
 {
-    [TestFixture] public class LockerTests
+    [TestFixture]
+    public class LockerTests
     {
-        [Test] public void LockedByDefault()
+        [Test]
+        public void LockedByDefault()
         {
             var locker = new Locker();
 
             locker.IsLocked.Should().Be(true);
         }
-        
-        [Test] public void Unlocked_Setting_LockedByDefault_ToFalse()
+
+        [Test]
+        public void Unlocked_Setting_LockedByDefault_ToFalse()
         {
             var locker = new Locker(false);
 
             locker.IsLocked.Should().Be(false);
         }
-        
-        [Test] public void Locked_AfterLockIsCalled()
+
+        [Test]
+        public void Locked_AfterLockIsCalled()
         {
             var locker = new Locker(false);
             var _ = locker.Lock();
 
             locker.IsLocked.Should().Be(true);
         }
-        
-        [Test] public void Unlocked_AfterLockHandle_IsReleased()
+
+        [Test]
+        public void Unlocked_AfterLockHandle_IsReleased()
         {
             var locker = new Locker(false);
             var lockHandle = locker.Lock();
@@ -36,8 +41,9 @@ namespace State
 
             locker.IsLocked.Should().Be(false);
         }
-        
-        [Test] public void Locked_WhileAtLeastOneLockHandle_IsNotReleased()
+
+        [Test]
+        public void Locked_WhileAtLeastOneLockHandle_IsNotReleased()
         {
             var locker = new Locker(false);
             var lockHandle = locker.Lock();
@@ -46,8 +52,9 @@ namespace State
 
             locker.IsLocked.Should().Be(true);
         }
-        
-        [Test] public void Unlocked_AfterAllLockHandles_AreReleased()
+
+        [Test]
+        public void Unlocked_AfterAllLockHandles_AreReleased()
         {
             var locker = new Locker(false);
             var firstHandle = locker.Lock();
@@ -57,8 +64,9 @@ namespace State
 
             locker.IsLocked.Should().Be(false);
         }
-        
-        [Test] public void Unlocked_AfterLockingAgain_AndReleasing()
+
+        [Test]
+        public void Unlocked_AfterLockingAgain_AndReleasing()
         {
             var locker = new Locker(false);
             locker.Lock().Dispose();
@@ -66,8 +74,9 @@ namespace State
 
             locker.IsLocked.Should().Be(false);
         }
-        
-        [Test] public void ReleasingSameLockHandleTwice_DoesNotRelease_OtherLock()
+
+        [Test]
+        public void ReleasingSameLockHandleTwice_DoesNotRelease_OtherLock()
         {
             var locker = new Locker(false);
             var firstHandle = locker.Lock();
@@ -77,8 +86,9 @@ namespace State
 
             locker.IsLocked.Should().Be(true);
         }
-        
-        [Test] public void After_Reset_MimicsCreationState_WithBeingLockedByDefault()
+
+        [Test]
+        public void After_Reset_MimicsCreationState_WithBeingLockedByDefault()
         {
             var locker = new Locker(true);
             locker.Dispose(); // unlock
@@ -86,8 +96,9 @@ namespace State
 
             locker.IsLocked.Should().Be(true);
         }
-        
-        [Test] public void After_Reset_MimicsCreationState_WithBeingUnlockedByDefault()
+
+        [Test]
+        public void After_Reset_MimicsCreationState_WithBeingUnlockedByDefault()
         {
             var locker = new Locker(false);
             locker.Dispose();
@@ -95,8 +106,9 @@ namespace State
 
             locker.IsLocked.Should().Be(false);
         }
-        
-        [Test] public void Reset_SetsLockerToANewState_EvenThoughThereIsALockFromPreviousState()
+
+        [Test]
+        public void Reset_SetsLockerToANewState_EvenThoughThereIsALockFromPreviousState()
         {
             var locker = new Locker(false);
             var lockHandleFromPreviousState = locker.Lock();
@@ -104,8 +116,9 @@ namespace State
 
             locker.IsLocked.Should().Be(false);
         }
-        
-        [Test] public void ReleaseLockHandle_FromPreviousState_DoesNotImpact_CurrentState()
+
+        [Test]
+        public void ReleaseLockHandle_FromPreviousState_DoesNotImpact_CurrentState()
         {
             var locker = new Locker(true);
             var lockHandleFromPreviousState = locker.Lock();

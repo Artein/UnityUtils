@@ -22,7 +22,7 @@ namespace UnityUtils.Invocation.ReliableAction
                 {
                     _storage.Remove(this);
                 }
-                
+
                 Invoke();
                 IsInvoked = true;
                 return true;
@@ -46,7 +46,7 @@ namespace UnityUtils.Invocation.ReliableAction
         public abstract void Save(string saveKey);
         public abstract void Load(string saveKey);
         public abstract void DeleteSave(string saveKey);
-        
+
         protected BaseReliableAction(IReliableActionsStorage storage, IFallbackInvoker invoker, bool isFallbackInvocation = false, T? args = null)
         {
             _storage = storage;
