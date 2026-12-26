@@ -24,8 +24,8 @@ namespace UnityApi
 
         [TearDown] public void TearDown()
         {
-            PlayerPrefs.DeleteKey(_key);
-            PlayerPrefs.Save();
+            _prefs.DeleteKey(_key);
+            _prefs.Save();
         }
 
         [Test] public void MissingKey_ReturnsDefaults()
