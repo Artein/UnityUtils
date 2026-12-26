@@ -1,55 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CoverageSession xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Version="0.0.0.0">
-  <Summary numSequencePoints="84" visitedSequencePoints="34" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="40.48" branchCoverage="0.0" maxCyclomaticComplexity="6" minCyclomaticComplexity="1" maxCrapScore="42" minCrapScore="1" visitedClasses="2" numClasses="4" visitedMethods="8" numMethods="14" />
+  <Summary numSequencePoints="81" visitedSequencePoints="35" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="43.21" branchCoverage="0.0" maxCyclomaticComplexity="6" minCyclomaticComplexity="1" maxCrapScore="42" minCrapScore="1" visitedClasses="3" numClasses="5" visitedMethods="9" numMethods="17" />
   <Modules>
     <Module>
-      <Summary numSequencePoints="84" visitedSequencePoints="34" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="40.48" branchCoverage="0.0" maxCyclomaticComplexity="6" minCyclomaticComplexity="1" maxCrapScore="42" minCrapScore="1" visitedClasses="2" numClasses="4" visitedMethods="8" numMethods="14" />
+      <Summary numSequencePoints="81" visitedSequencePoints="35" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="43.21" branchCoverage="0.0" maxCyclomaticComplexity="6" minCyclomaticComplexity="1" maxCrapScore="42" minCrapScore="1" visitedClasses="3" numClasses="5" visitedMethods="9" numMethods="17" />
       <ModuleTime>0001-01-01T00:00:00</ModuleTime>
       <ModuleName>UnityUtils</ModuleName>
       <Files>
-        <File uid="1" fullPath="/github/workspace/Assets/Scripts/UnityUtils/State/Locking/Locker.cs" />
-        <File uid="2" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Invocation/DeferredInvocation.cs" />
-        <File uid="3" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Invocation/DisposableAction.cs" />
-        <File uid="4" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Invocation/OrderedEvent.cs" />
-        <File uid="5" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Invocation/ReliableAction/BaseFallbackInvoker.cs" />
-        <File uid="6" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Invocation/ReliableAction/BaseReliableAction.cs" />
-        <File uid="7" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Invocation/ReliableAction/ReliableActionsStorage.cs" />
-        <File uid="8" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Extensions/ListExt.cs" />
-        <File uid="9" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Extensions/PlayerPrefsExt.cs" />
-        <File uid="10" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Extensions/RangeEnumerationExt.cs" />
+        <File uid="1" fullPath="/github/workspace/Assets/Scripts/UnityUtils/UnityApi/InMemoryPlayerPrefsUnityApi.cs" />
+        <File uid="2" fullPath="/github/workspace/Assets/Scripts/UnityUtils/UnityApi/PlayerPrefsUnityApi.cs" />
+        <File uid="3" fullPath="/github/workspace/Assets/Scripts/UnityUtils/State/Locking/Locker.cs" />
+        <File uid="4" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Invocation/DeferredInvocation.cs" />
+        <File uid="5" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Invocation/DisposableAction.cs" />
+        <File uid="6" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Invocation/OrderedEvent.cs" />
+        <File uid="7" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Invocation/ReliableAction/BaseFallbackInvoker.cs" />
+        <File uid="8" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Invocation/ReliableAction/BaseReliableAction.cs" />
+        <File uid="9" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Invocation/ReliableAction/ReliableActionsStorage.cs" />
+        <File uid="10" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Extensions/ListExt.cs" />
+        <File uid="11" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Extensions/PlayerPrefsExt.cs" />
+        <File uid="12" fullPath="/github/workspace/Assets/Scripts/UnityUtils/Extensions/RangeEnumerationExt.cs" />
       </Files>
       <Classes>
         <Class>
-          <Summary numSequencePoints="5" visitedSequencePoints="5" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0.0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="1" minCrapScore="1" visitedClasses="1" numClasses="1" visitedMethods="1" numMethods="1" />
-          <FullName>UnityUtils.Invocation.DisposableAction</FullName>
+          <Summary numSequencePoints="2" visitedSequencePoints="1" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="50.00" branchCoverage="0.0" maxCyclomaticComplexity="4" minCyclomaticComplexity="1" maxCrapScore="20" minCrapScore="1" visitedClasses="1" numClasses="1" visitedMethods="1" numMethods="2" />
+          <FullName>UnityUtils.UnityApi.InMemoryPlayerPrefsUnityApi</FullName>
           <Methods>
-            <Method visited="true" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="1" isConstructor="true" isStatic="false" isGetter="false" isSetter="false">
-              <Summary numSequencePoints="5" visitedSequencePoints="5" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="1" minCrapScore="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
-              <MetadataToken>100663363</MetadataToken>
-              <Name>UnityUtils.Invocation.DisposableAction::DisposableAction(System.Action, System.Boolean)</Name>
-              <FileRef uid="3" />
+            <Method visited="false" cyclomaticComplexity="4" nPathComplexity="0" sequenceCoverage="0.0" branchCoverage="0" crapScore="20" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="1" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0.0" branchCoverage="0" maxCyclomaticComplexity="4" minCyclomaticComplexity="4" maxCrapScore="20" minCrapScore="20" visitedClasses="0" numClasses="0" visitedMethods="0" numMethods="1" />
+              <MetadataToken>100663324</MetadataToken>
+              <Name>T UnityUtils.UnityApi.InMemoryPlayerPrefsUnityApi::Get[T](System.String, T)</Name>
+              <FileRef uid="1" />
               <SequencePoints>
-                <SequencePoint vc="1" uspid="38453" ordinal="0" offset="0" sl="22" sc="9" el="22" ec="9" bec="0" bev="0" fileid="3">
+                <SequencePoint vc="0" uspid="41044" ordinal="0" offset="0" sl="37" sc="0" el="37" ec="0" bec="0" bev="0" fileid="1">
                   <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="1" />
+                    <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38454" ordinal="0" offset="7" sl="23" sc="9" el="23" ec="9" bec="0" bev="0" fileid="3">
-                  <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="1" />
-                  </TrackedMethodRefs>
-                </SequencePoint>
-                <SequencePoint vc="1" uspid="38455" ordinal="0" offset="8" sl="24" sc="13" el="24" ec="13" bec="0" bev="0" fileid="3">
-                  <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="1" />
-                  </TrackedMethodRefs>
-                </SequencePoint>
-                <SequencePoint vc="1" uspid="38456" ordinal="0" offset="15" sl="25" sc="13" el="25" ec="13" bec="0" bev="0" fileid="3">
-                  <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="1" />
-                  </TrackedMethodRefs>
-                </SequencePoint>
-                <SequencePoint vc="1" uspid="38457" ordinal="0" offset="22" sl="26" sc="9" el="26" ec="9" bec="0" bev="0" fileid="3">
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+            <Method visited="true" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="1" isConstructor="true" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="1" minCrapScore="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken>100663326</MetadataToken>
+              <Name>UnityUtils.UnityApi.InMemoryPlayerPrefsUnityApi::InMemoryPlayerPrefsUnityApi()</Name>
+              <FileRef uid="1" />
+              <SequencePoints>
+                <SequencePoint vc="1" uspid="41049" ordinal="0" offset="0" sl="10" sc="9" el="10" ec="9" bec="0" bev="0" fileid="1">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
@@ -60,16 +56,94 @@
           </Methods>
         </Class>
         <Class>
-          <Summary numSequencePoints="14" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0.0" branchCoverage="0.0" maxCyclomaticComplexity="2" minCyclomaticComplexity="1" maxCrapScore="6" minCrapScore="2" visitedClasses="0" numClasses="1" visitedMethods="0" numMethods="3" />
+          <Summary numSequencePoints="5" visitedSequencePoints="5" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0.0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="1" minCrapScore="1" visitedClasses="1" numClasses="1" visitedMethods="1" numMethods="1" />
+          <FullName>UnityUtils.Invocation.DisposableAction</FullName>
+          <Methods>
+            <Method visited="true" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="1" isConstructor="true" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="5" visitedSequencePoints="5" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="1" minCrapScore="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken>100663399</MetadataToken>
+              <Name>UnityUtils.Invocation.DisposableAction::DisposableAction(System.Action, System.Boolean)</Name>
+              <FileRef uid="5" />
+              <SequencePoints>
+                <SequencePoint vc="1" uspid="41136" ordinal="0" offset="0" sl="22" sc="9" el="22" ec="9" bec="0" bev="0" fileid="5">
+                  <TrackedMethodRefs>
+                    <TrackedMethodRef uid="0" vc="1" />
+                  </TrackedMethodRefs>
+                </SequencePoint>
+                <SequencePoint vc="1" uspid="41137" ordinal="0" offset="7" sl="23" sc="9" el="23" ec="9" bec="0" bev="0" fileid="5">
+                  <TrackedMethodRefs>
+                    <TrackedMethodRef uid="0" vc="1" />
+                  </TrackedMethodRefs>
+                </SequencePoint>
+                <SequencePoint vc="1" uspid="41138" ordinal="0" offset="8" sl="24" sc="13" el="24" ec="13" bec="0" bev="0" fileid="5">
+                  <TrackedMethodRefs>
+                    <TrackedMethodRef uid="0" vc="1" />
+                  </TrackedMethodRefs>
+                </SequencePoint>
+                <SequencePoint vc="1" uspid="41139" ordinal="0" offset="15" sl="25" sc="13" el="25" ec="13" bec="0" bev="0" fileid="5">
+                  <TrackedMethodRefs>
+                    <TrackedMethodRef uid="0" vc="1" />
+                  </TrackedMethodRefs>
+                </SequencePoint>
+                <SequencePoint vc="1" uspid="41140" ordinal="0" offset="22" sl="26" sc="9" el="26" ec="9" bec="0" bev="0" fileid="5">
+                  <TrackedMethodRefs>
+                    <TrackedMethodRef uid="0" vc="1" />
+                  </TrackedMethodRefs>
+                </SequencePoint>
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="12" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0.0" branchCoverage="0.0" maxCyclomaticComplexity="2" minCyclomaticComplexity="1" maxCrapScore="6" minCrapScore="2" visitedClasses="0" numClasses="1" visitedMethods="0" numMethods="4" />
           <FullName>UnityUtils.Invocation.DisposableAction[TArgs]</FullName>
           <Methods>
+            <Method visited="false" cyclomaticComplexity="2" nPathComplexity="0" sequenceCoverage="0.0" branchCoverage="0" crapScore="6" isConstructor="false" isStatic="false" isGetter="true" isSetter="false">
+              <Summary numSequencePoints="1" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0.0" branchCoverage="0" maxCyclomaticComplexity="2" minCyclomaticComplexity="2" maxCrapScore="6" minCrapScore="6" visitedClasses="0" numClasses="0" visitedMethods="0" numMethods="1" />
+              <MetadataToken>100663402</MetadataToken>
+              <Name>System.Boolean UnityUtils.Invocation.DisposableAction[TArgs]::get_CanBeInvoked()</Name>
+              <FileRef uid="5" />
+              <SequencePoints>
+                <SequencePoint vc="0" uspid="41141" ordinal="0" offset="0" sl="53" sc="0" el="53" ec="0" bec="0" bev="0" fileid="5">
+                  <TrackedMethodRefs>
+                    <TrackedMethodRef uid="0" vc="0" />
+                  </TrackedMethodRefs>
+                </SequencePoint>
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
             <Method visited="false" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="0.0" branchCoverage="0" crapScore="2" isConstructor="false" isStatic="false" isGetter="true" isSetter="false">
               <Summary numSequencePoints="1" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0.0" branchCoverage="0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="2" minCrapScore="2" visitedClasses="0" numClasses="0" visitedMethods="0" numMethods="1" />
-              <MetadataToken>100663367</MetadataToken>
+              <MetadataToken>100663403</MetadataToken>
               <Name>System.Boolean UnityUtils.Invocation.DisposableAction[TArgs]::get_IsInvoked()</Name>
-              <FileRef uid="3" />
+              <FileRef uid="5" />
               <SequencePoints>
-                <SequencePoint vc="0" uspid="38459" ordinal="0" offset="0" sl="55" sc="0" el="55" ec="0" bec="0" bev="0" fileid="3">
+                <SequencePoint vc="0" uspid="41142" ordinal="0" offset="0" sl="55" sc="0" el="55" ec="0" bec="0" bev="0" fileid="5">
+                  <TrackedMethodRefs>
+                    <TrackedMethodRef uid="0" vc="0" />
+                  </TrackedMethodRefs>
+                </SequencePoint>
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+            <Method visited="false" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="0.0" branchCoverage="0" crapScore="2" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="3" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0.0" branchCoverage="0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="2" minCrapScore="2" visitedClasses="0" numClasses="0" visitedMethods="0" numMethods="1" />
+              <MetadataToken>100663406</MetadataToken>
+              <Name>System.Void UnityUtils.Invocation.DisposableAction[TArgs]::Reset()</Name>
+              <FileRef uid="5" />
+              <SequencePoints>
+                <SequencePoint vc="0" uspid="41144" ordinal="0" offset="0" sl="65" sc="0" el="65" ec="0" bec="0" bev="0" fileid="5">
+                  <TrackedMethodRefs>
+                    <TrackedMethodRef uid="0" vc="0" />
+                  </TrackedMethodRefs>
+                </SequencePoint>
+                <SequencePoint vc="0" uspid="41145" ordinal="0" offset="1" sl="66" sc="0" el="66" ec="0" bec="0" bev="0" fileid="5">
+                  <TrackedMethodRefs>
+                    <TrackedMethodRef uid="0" vc="0" />
+                  </TrackedMethodRefs>
+                </SequencePoint>
+                <SequencePoint vc="0" uspid="41146" ordinal="0" offset="9" sl="67" sc="0" el="67" ec="0" bec="0" bev="0" fileid="5">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
@@ -79,80 +153,41 @@
             </Method>
             <Method visited="false" cyclomaticComplexity="2" nPathComplexity="0" sequenceCoverage="0.0" branchCoverage="0" crapScore="6" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
               <Summary numSequencePoints="7" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0.0" branchCoverage="0" maxCyclomaticComplexity="2" minCyclomaticComplexity="2" maxCrapScore="6" minCrapScore="6" visitedClasses="0" numClasses="0" visitedMethods="0" numMethods="1" />
-              <MetadataToken>100663371</MetadataToken>
+              <MetadataToken>100663407</MetadataToken>
               <Name>System.Void UnityUtils.Invocation.DisposableAction[TArgs]::Dispose()</Name>
-              <FileRef uid="3" />
+              <FileRef uid="5" />
               <SequencePoints>
-                <SequencePoint vc="0" uspid="38464" ordinal="0" offset="0" sl="70" sc="0" el="70" ec="0" bec="0" bev="0" fileid="3">
+                <SequencePoint vc="0" uspid="41147" ordinal="0" offset="0" sl="70" sc="0" el="70" ec="0" bec="0" bev="0" fileid="5">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38465" ordinal="0" offset="1" sl="71" sc="0" el="71" ec="0" bec="0" bev="0" fileid="3">
+                <SequencePoint vc="0" uspid="41148" ordinal="0" offset="1" sl="71" sc="0" el="71" ec="0" bec="0" bev="0" fileid="5">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38466" ordinal="0" offset="11" sl="72" sc="0" el="72" ec="0" bec="0" bev="0" fileid="3">
+                <SequencePoint vc="0" uspid="41149" ordinal="0" offset="11" sl="72" sc="0" el="72" ec="0" bec="0" bev="0" fileid="5">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38467" ordinal="0" offset="12" sl="73" sc="0" el="73" ec="0" bec="0" bev="0" fileid="3">
+                <SequencePoint vc="0" uspid="41150" ordinal="0" offset="12" sl="73" sc="0" el="73" ec="0" bec="0" bev="0" fileid="5">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38468" ordinal="0" offset="20" sl="74" sc="0" el="74" ec="0" bec="0" bev="0" fileid="3">
+                <SequencePoint vc="0" uspid="41151" ordinal="0" offset="20" sl="74" sc="0" el="74" ec="0" bec="0" bev="0" fileid="5">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38469" ordinal="0" offset="38" sl="75" sc="0" el="75" ec="0" bec="0" bev="0" fileid="3">
+                <SequencePoint vc="0" uspid="41152" ordinal="0" offset="38" sl="75" sc="0" el="75" ec="0" bec="0" bev="0" fileid="5">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38470" ordinal="0" offset="39" sl="76" sc="0" el="76" ec="0" bec="0" bev="0" fileid="3">
-                  <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="0" />
-                  </TrackedMethodRefs>
-                </SequencePoint>
-              </SequencePoints>
-              <BranchPoints />
-            </Method>
-            <Method visited="false" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="0.0" branchCoverage="0" crapScore="2" isConstructor="true" isStatic="false" isGetter="false" isSetter="false">
-              <Summary numSequencePoints="6" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0.0" branchCoverage="0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="2" minCrapScore="2" visitedClasses="0" numClasses="0" visitedMethods="0" numMethods="1" />
-              <MetadataToken>100663369</MetadataToken>
-              <Name>UnityUtils.Invocation.DisposableAction[TArgs]::DisposableAction(System.Action[TArgs], TArgs, System.Boolean)</Name>
-              <FileRef uid="3" />
-              <SequencePoints>
-                <SequencePoint vc="0" uspid="38471" ordinal="0" offset="0" sl="57" sc="0" el="57" ec="0" bec="0" bev="0" fileid="3">
-                  <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="0" />
-                  </TrackedMethodRefs>
-                </SequencePoint>
-                <SequencePoint vc="0" uspid="38472" ordinal="0" offset="7" sl="58" sc="0" el="58" ec="0" bec="0" bev="0" fileid="3">
-                  <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="0" />
-                  </TrackedMethodRefs>
-                </SequencePoint>
-                <SequencePoint vc="0" uspid="38473" ordinal="0" offset="8" sl="59" sc="0" el="59" ec="0" bec="0" bev="0" fileid="3">
-                  <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="0" />
-                  </TrackedMethodRefs>
-                </SequencePoint>
-                <SequencePoint vc="0" uspid="38474" ordinal="0" offset="15" sl="60" sc="0" el="60" ec="0" bec="0" bev="0" fileid="3">
-                  <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="0" />
-                  </TrackedMethodRefs>
-                </SequencePoint>
-                <SequencePoint vc="0" uspid="38475" ordinal="0" offset="22" sl="61" sc="0" el="61" ec="0" bec="0" bev="0" fileid="3">
-                  <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="0" />
-                  </TrackedMethodRefs>
-                </SequencePoint>
-                <SequencePoint vc="0" uspid="38476" ordinal="0" offset="29" sl="62" sc="0" el="62" ec="0" bec="0" bev="0" fileid="3">
+                <SequencePoint vc="0" uspid="41153" ordinal="0" offset="39" sl="76" sc="0" el="76" ec="0" bec="0" bev="0" fileid="5">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
@@ -163,16 +198,16 @@
           </Methods>
         </Class>
         <Class>
-          <Summary numSequencePoints="42" visitedSequencePoints="29" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="69.05" branchCoverage="0.0" maxCyclomaticComplexity="3" minCyclomaticComplexity="1" maxCrapScore="5.67" minCrapScore="1" visitedClasses="1" numClasses="1" visitedMethods="7" numMethods="9" />
+          <Summary numSequencePoints="39" visitedSequencePoints="29" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="74.36" branchCoverage="0.0" maxCyclomaticComplexity="3" minCyclomaticComplexity="1" maxCrapScore="5.67" minCrapScore="1" visitedClasses="1" numClasses="1" visitedMethods="7" numMethods="9" />
           <FullName>UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]</FullName>
           <Methods>
-            <Method visited="false" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="0.0" branchCoverage="0" crapScore="2" isConstructor="false" isStatic="false" isGetter="false" isSetter="true">
+            <Method visited="false" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="0.0" branchCoverage="0" crapScore="2" isConstructor="false" isStatic="false" isGetter="true" isSetter="false">
               <Summary numSequencePoints="1" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0.0" branchCoverage="0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="2" minCrapScore="2" visitedClasses="0" numClasses="0" visitedMethods="0" numMethods="1" />
-              <MetadataToken>100663383</MetadataToken>
-              <Name>System.Void UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]::set_IsCancelled(System.Boolean)</Name>
-              <FileRef uid="6" />
+              <MetadataToken>100663418</MetadataToken>
+              <Name>System.Boolean UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]::get_IsCancelled()</Name>
+              <FileRef uid="8" />
               <SequencePoints>
-                <SequencePoint vc="0" uspid="38522" ordinal="0" offset="0" sl="8" sc="0" el="8" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="0" uspid="41204" ordinal="0" offset="0" sl="8" sc="0" el="8" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
@@ -182,11 +217,11 @@
             </Method>
             <Method visited="true" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="1" isConstructor="false" isStatic="false" isGetter="true" isSetter="false">
               <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="1" minCrapScore="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
-              <MetadataToken>100663384</MetadataToken>
+              <MetadataToken>100663420</MetadataToken>
               <Name>System.Boolean UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]::get_IsInvoked()</Name>
-              <FileRef uid="6" />
+              <FileRef uid="8" />
               <SequencePoints>
-                <SequencePoint vc="1" uspid="38523" ordinal="0" offset="0" sl="9" sc="0" el="9" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41206" ordinal="0" offset="0" sl="9" sc="0" el="9" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
@@ -194,13 +229,27 @@
               </SequencePoints>
               <BranchPoints />
             </Method>
+            <Method visited="false" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="0.0" branchCoverage="0" crapScore="2" isConstructor="false" isStatic="false" isGetter="false" isSetter="true">
+              <Summary numSequencePoints="1" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0.0" branchCoverage="0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="2" minCrapScore="2" visitedClasses="0" numClasses="0" visitedMethods="0" numMethods="1" />
+              <MetadataToken>100663421</MetadataToken>
+              <Name>System.Void UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]::set_IsInvoked(System.Boolean)</Name>
+              <FileRef uid="8" />
+              <SequencePoints>
+                <SequencePoint vc="0" uspid="41207" ordinal="0" offset="0" sl="9" sc="0" el="9" ec="0" bec="0" bev="0" fileid="8">
+                  <TrackedMethodRefs>
+                    <TrackedMethodRef uid="0" vc="0" />
+                  </TrackedMethodRefs>
+                </SequencePoint>
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
             <Method visited="true" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="1" isConstructor="false" isStatic="false" isGetter="true" isSetter="false">
               <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="1" minCrapScore="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
-              <MetadataToken>100663386</MetadataToken>
+              <MetadataToken>100663422</MetadataToken>
               <Name>System.Boolean UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]::get_IsLocked()</Name>
-              <FileRef uid="6" />
+              <FileRef uid="8" />
               <SequencePoints>
-                <SequencePoint vc="1" uspid="38525" ordinal="0" offset="0" sl="10" sc="0" el="10" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41208" ordinal="0" offset="0" sl="10" sc="0" el="10" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
@@ -210,66 +259,66 @@
             </Method>
             <Method visited="true" cyclomaticComplexity="3" nPathComplexity="0" sequenceCoverage="33.33" branchCoverage="0" crapScore="5.67" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
               <Summary numSequencePoints="12" visitedSequencePoints="4" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="33.33" branchCoverage="0" maxCyclomaticComplexity="3" minCyclomaticComplexity="3" maxCrapScore="5.67" minCrapScore="5.67" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
-              <MetadataToken>100663388</MetadataToken>
+              <MetadataToken>100663424</MetadataToken>
               <Name>System.Boolean UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]::TryInvoke()</Name>
-              <FileRef uid="6" />
+              <FileRef uid="8" />
               <SequencePoints>
-                <SequencePoint vc="1" uspid="38526" ordinal="0" offset="0" sl="18" sc="0" el="18" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41209" ordinal="0" offset="0" sl="18" sc="0" el="18" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38527" ordinal="0" offset="1" sl="19" sc="0" el="19" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41210" ordinal="0" offset="1" sl="19" sc="0" el="19" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38528" ordinal="0" offset="11" sl="20" sc="0" el="20" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="0" uspid="41211" ordinal="0" offset="11" sl="20" sc="0" el="20" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38529" ordinal="0" offset="12" sl="21" sc="0" el="21" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="0" uspid="41212" ordinal="0" offset="12" sl="21" sc="0" el="21" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38530" ordinal="0" offset="25" sl="22" sc="0" el="22" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="0" uspid="41213" ordinal="0" offset="25" sl="22" sc="0" el="22" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38531" ordinal="0" offset="26" sl="23" sc="0" el="23" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="0" uspid="41214" ordinal="0" offset="26" sl="23" sc="0" el="23" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38532" ordinal="0" offset="39" sl="24" sc="0" el="24" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="0" uspid="41215" ordinal="0" offset="39" sl="24" sc="0" el="24" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38533" ordinal="0" offset="40" sl="26" sc="0" el="26" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="0" uspid="41216" ordinal="0" offset="40" sl="26" sc="0" el="26" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38534" ordinal="0" offset="47" sl="27" sc="0" el="27" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="0" uspid="41217" ordinal="0" offset="47" sl="27" sc="0" el="27" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38535" ordinal="0" offset="55" sl="28" sc="0" el="28" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="0" uspid="41218" ordinal="0" offset="55" sl="28" sc="0" el="28" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38536" ordinal="0" offset="59" sl="31" sc="0" el="31" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41219" ordinal="0" offset="59" sl="31" sc="0" el="31" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38537" ordinal="0" offset="63" sl="32" sc="0" el="32" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41220" ordinal="0" offset="63" sl="32" sc="0" el="32" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
@@ -279,26 +328,26 @@
             </Method>
             <Method visited="true" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="1" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
               <Summary numSequencePoints="4" visitedSequencePoints="4" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="1" minCrapScore="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
-              <MetadataToken>100663389</MetadataToken>
+              <MetadataToken>100663425</MetadataToken>
               <Name>System.IDisposable UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]::LockInvocation()</Name>
-              <FileRef uid="6" />
+              <FileRef uid="8" />
               <SequencePoints>
-                <SequencePoint vc="1" uspid="38538" ordinal="0" offset="0" sl="35" sc="0" el="35" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41221" ordinal="0" offset="0" sl="35" sc="0" el="35" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38539" ordinal="0" offset="1" sl="36" sc="0" el="36" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41222" ordinal="0" offset="1" sl="36" sc="0" el="36" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38540" ordinal="0" offset="15" sl="37" sc="0" el="37" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41223" ordinal="0" offset="15" sl="37" sc="0" el="37" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38541" ordinal="0" offset="36" sl="38" sc="0" el="38" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41224" ordinal="0" offset="36" sl="38" sc="0" el="38" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
@@ -308,16 +357,16 @@
             </Method>
             <Method visited="true" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="1" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
               <Summary numSequencePoints="2" visitedSequencePoints="2" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="1" minCrapScore="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
-              <MetadataToken>100663395</MetadataToken>
+              <MetadataToken>100663431</MetadataToken>
               <Name>System.Void UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]::OnConstructing(T)</Name>
-              <FileRef uid="6" />
+              <FileRef uid="8" />
               <SequencePoints>
-                <SequencePoint vc="1" uspid="38546" ordinal="0" offset="0" sl="72" sc="0" el="72" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41229" ordinal="0" offset="0" sl="72" sc="0" el="72" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38547" ordinal="0" offset="1" sl="74" sc="0" el="74" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41230" ordinal="0" offset="1" sl="74" sc="0" el="74" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
@@ -327,52 +376,23 @@
             </Method>
             <Method visited="true" cyclomaticComplexity="3" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="3" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
               <Summary numSequencePoints="3" visitedSequencePoints="3" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="3" minCyclomaticComplexity="3" maxCrapScore="3" minCrapScore="3" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
-              <MetadataToken>100663396</MetadataToken>
+              <MetadataToken>100663432</MetadataToken>
               <Name>System.Boolean UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]::CanBeInvoked()</Name>
-              <FileRef uid="6" />
+              <FileRef uid="8" />
               <SequencePoints>
-                <SequencePoint vc="1" uspid="38548" ordinal="0" offset="0" sl="77" sc="0" el="77" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41231" ordinal="0" offset="0" sl="77" sc="0" el="77" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38549" ordinal="0" offset="1" sl="78" sc="0" el="78" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41232" ordinal="0" offset="1" sl="78" sc="0" el="78" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38550" ordinal="0" offset="32" sl="79" sc="0" el="79" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41233" ordinal="0" offset="32" sl="79" sc="0" el="79" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
-                  </TrackedMethodRefs>
-                </SequencePoint>
-              </SequencePoints>
-              <BranchPoints />
-            </Method>
-            <Method visited="false" cyclomaticComplexity="1" nPathComplexity="0" sequenceCoverage="0.0" branchCoverage="0" crapScore="2" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
-              <Summary numSequencePoints="4" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0.0" branchCoverage="0" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" maxCrapScore="2" minCrapScore="2" visitedClasses="0" numClasses="0" visitedMethods="0" numMethods="1" />
-              <MetadataToken>100663398</MetadataToken>
-              <Name>System.Void UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]::UnlockInvocation()</Name>
-              <FileRef uid="6" />
-              <SequencePoints>
-                <SequencePoint vc="0" uspid="38551" ordinal="0" offset="0" sl="84" sc="0" el="84" ec="0" bec="0" bev="0" fileid="6">
-                  <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="0" />
-                  </TrackedMethodRefs>
-                </SequencePoint>
-                <SequencePoint vc="0" uspid="38552" ordinal="0" offset="1" sl="85" sc="0" el="85" ec="0" bec="0" bev="0" fileid="6">
-                  <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="0" />
-                  </TrackedMethodRefs>
-                </SequencePoint>
-                <SequencePoint vc="0" uspid="38553" ordinal="0" offset="15" sl="86" sc="0" el="86" ec="0" bec="0" bev="0" fileid="6">
-                  <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="0" />
-                  </TrackedMethodRefs>
-                </SequencePoint>
-                <SequencePoint vc="0" uspid="38554" ordinal="0" offset="22" sl="87" sc="0" el="87" ec="0" bec="0" bev="0" fileid="6">
-                  <TrackedMethodRefs>
-                    <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
               </SequencePoints>
@@ -380,76 +400,76 @@
             </Method>
             <Method visited="true" cyclomaticComplexity="3" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="3" isConstructor="true" isStatic="false" isGetter="false" isSetter="false">
               <Summary numSequencePoints="14" visitedSequencePoints="14" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="3" minCyclomaticComplexity="3" maxCrapScore="3" minCrapScore="3" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
-              <MetadataToken>100663394</MetadataToken>
+              <MetadataToken>100663430</MetadataToken>
               <Name>UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]::BaseReliableAction(UnityUtils.Invocation.ReliableAction.IReliableActionsStorage, UnityUtils.Invocation.ReliableAction.IFallbackInvoker, System.Boolean, System.Nullable[T])</Name>
-              <FileRef uid="6" />
+              <FileRef uid="8" />
               <SequencePoints>
-                <SequencePoint vc="1" uspid="38555" ordinal="0" offset="0" sl="50" sc="0" el="50" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41238" ordinal="0" offset="0" sl="50" sc="0" el="50" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38556" ordinal="0" offset="7" sl="51" sc="0" el="51" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41239" ordinal="0" offset="7" sl="51" sc="0" el="51" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38557" ordinal="0" offset="8" sl="52" sc="0" el="52" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41240" ordinal="0" offset="8" sl="52" sc="0" el="52" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38558" ordinal="0" offset="15" sl="53" sc="0" el="53" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41241" ordinal="0" offset="15" sl="53" sc="0" el="53" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38559" ordinal="0" offset="22" sl="54" sc="0" el="54" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41242" ordinal="0" offset="22" sl="54" sc="0" el="54" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38560" ordinal="0" offset="29" sl="56" sc="0" el="56" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41243" ordinal="0" offset="29" sl="56" sc="0" el="56" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38561" ordinal="0" offset="40" sl="57" sc="0" el="57" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41244" ordinal="0" offset="40" sl="57" sc="0" el="57" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38562" ordinal="0" offset="41" sl="59" sc="0" el="59" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41245" ordinal="0" offset="41" sl="59" sc="0" el="59" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38563" ordinal="0" offset="55" sl="60" sc="0" el="60" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41246" ordinal="0" offset="55" sl="60" sc="0" el="60" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38564" ordinal="0" offset="56" sl="62" sc="0" el="62" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41247" ordinal="0" offset="56" sl="62" sc="0" el="62" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38565" ordinal="0" offset="69" sl="63" sc="0" el="63" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41248" ordinal="0" offset="69" sl="63" sc="0" el="63" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38566" ordinal="0" offset="70" sl="64" sc="0" el="64" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41249" ordinal="0" offset="70" sl="64" sc="0" el="64" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38567" ordinal="0" offset="83" sl="65" sc="0" el="65" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41250" ordinal="0" offset="83" sl="65" sc="0" el="65" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="1" uspid="38568" ordinal="0" offset="84" sl="66" sc="0" el="66" ec="0" bec="0" bev="0" fileid="6">
+                <SequencePoint vc="1" uspid="41251" ordinal="0" offset="84" sl="66" sc="0" el="66" ec="0" bec="0" bev="0" fileid="8">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="1" />
                   </TrackedMethodRefs>
@@ -465,121 +485,121 @@
           <Methods>
             <Method visited="false" cyclomaticComplexity="6" nPathComplexity="0" sequenceCoverage="0.0" branchCoverage="0" crapScore="42" isConstructor="false" isStatic="true" isGetter="false" isSetter="false">
               <Summary numSequencePoints="23" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0.0" branchCoverage="0" maxCyclomaticComplexity="6" minCyclomaticComplexity="6" maxCrapScore="42" minCrapScore="42" visitedClasses="0" numClasses="0" visitedMethods="0" numMethods="1" />
-              <MetadataToken>100663427</MetadataToken>
+              <MetadataToken>100663464</MetadataToken>
               <Name>static System.Collections.Generic.List[T] UnityUtils.Extensions.ListExt::EnsureSize[T](System.Collections.Generic.List[T], System.Int32, T)</Name>
-              <FileRef uid="8" />
+              <FileRef uid="10" />
               <SequencePoints>
-                <SequencePoint vc="0" uspid="38754" ordinal="0" offset="0" sl="25" sc="0" el="25" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41440" ordinal="0" offset="0" sl="25" sc="0" el="25" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38755" ordinal="0" offset="1" sl="26" sc="0" el="26" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41441" ordinal="0" offset="1" sl="26" sc="0" el="26" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38756" ordinal="0" offset="9" sl="27" sc="0" el="27" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41442" ordinal="0" offset="9" sl="27" sc="0" el="27" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38757" ordinal="0" offset="10" sl="28" sc="0" el="28" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41443" ordinal="0" offset="10" sl="28" sc="0" el="28" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38758" ordinal="0" offset="21" sl="31" sc="0" el="31" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41444" ordinal="0" offset="21" sl="31" sc="0" el="31" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38759" ordinal="0" offset="29" sl="32" sc="0" el="32" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41445" ordinal="0" offset="29" sl="32" sc="0" el="32" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38760" ordinal="0" offset="30" sl="33" sc="0" el="33" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41446" ordinal="0" offset="30" sl="33" sc="0" el="33" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38761" ordinal="0" offset="52" sl="36" sc="0" el="36" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41447" ordinal="0" offset="52" sl="36" sc="0" el="36" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38762" ordinal="0" offset="59" sl="37" sc="0" el="37" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41448" ordinal="0" offset="59" sl="37" sc="0" el="37" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38763" ordinal="0" offset="67" sl="38" sc="0" el="38" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41449" ordinal="0" offset="67" sl="38" sc="0" el="38" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38764" ordinal="0" offset="68" sl="39" sc="0" el="39" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41450" ordinal="0" offset="68" sl="39" sc="0" el="39" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38765" ordinal="0" offset="76" sl="40" sc="0" el="40" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41451" ordinal="0" offset="76" sl="40" sc="0" el="40" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38766" ordinal="0" offset="87" sl="41" sc="0" el="41" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41452" ordinal="0" offset="87" sl="41" sc="0" el="41" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38767" ordinal="0" offset="88" sl="42" sc="0" el="42" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41453" ordinal="0" offset="88" sl="42" sc="0" el="42" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38768" ordinal="0" offset="105" sl="43" sc="0" el="43" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41454" ordinal="0" offset="105" sl="43" sc="0" el="43" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38769" ordinal="0" offset="108" sl="46" sc="0" el="46" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41455" ordinal="0" offset="108" sl="46" sc="0" el="46" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38770" ordinal="0" offset="109" sl="47" sc="0" el="47" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41456" ordinal="0" offset="109" sl="47" sc="0" el="47" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38771" ordinal="0" offset="117" sl="48" sc="0" el="48" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41457" ordinal="0" offset="117" sl="48" sc="0" el="48" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38772" ordinal="0" offset="121" sl="49" sc="0" el="49" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41458" ordinal="0" offset="121" sl="49" sc="0" el="49" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38773" ordinal="0" offset="122" sl="45" sc="0" el="45" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41459" ordinal="0" offset="122" sl="45" sc="0" el="45" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38774" ordinal="0" offset="132" sl="50" sc="0" el="50" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41460" ordinal="0" offset="132" sl="50" sc="0" el="50" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38775" ordinal="0" offset="133" sl="52" sc="0" el="52" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41461" ordinal="0" offset="133" sl="52" sc="0" el="52" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
                 </SequencePoint>
-                <SequencePoint vc="0" uspid="38776" ordinal="0" offset="138" sl="53" sc="0" el="53" ec="0" bec="0" bev="0" fileid="8">
+                <SequencePoint vc="0" uspid="41462" ordinal="0" offset="138" sl="53" sc="0" el="53" ec="0" bec="0" bev="0" fileid="10">
                   <TrackedMethodRefs>
                     <TrackedMethodRef uid="0" vc="0" />
                   </TrackedMethodRefs>
@@ -591,7 +611,7 @@
         </Class>
       </Classes>
       <TrackedMethods>
-        <TrackedMethod uid="0" token="100663357" name="System.Void Invocation.ReliableAction.InvocationTests::ReliableAction_DoesNotInvokes_WithLockedInvocation()" strategy="Test" />
+        <TrackedMethod uid="0" token="100663376" name="System.Void Invocation.ReliableAction.InvocationTests::ReliableAction_DoesNotInvokes_WithLockedInvocation()" strategy="Test" />
       </TrackedMethods>
     </Module>
   </Modules>

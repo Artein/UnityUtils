@@ -1,25 +1,25 @@
 ﻿# Summary
 |||
 |:---|:---|
-| Generated on: | 12/26/2026 - 08:03:02 |
-| Parser: | MultiReportParser (107x OpenCoverParser) |
+| Generated on: | 12/26/2026 - 10:17:01 |
+| Parser: | MultiReportParser (147x OpenCoverParser) |
 | Assemblies: | 1 |
-| Classes: | 11 |
-| Files: | 10 |
-| Covered lines: | 468 |
-| Uncovered lines: | 1 |
-| Coverable lines: | 469 |
-| Total lines: | 863 |
-| Line coverage: | 99.7% (468 of 469) |
+| Classes: | 13 |
+| Files: | 12 |
+| Covered lines: | 491 |
+| Uncovered lines: | 11 |
+| Coverable lines: | 502 |
+| Total lines: | 938 |
+| Line coverage: | 97.8% (491 of 502) |
 | Covered branches: | 0 |
 | Total branches: | 0 |
-| Covered methods: | 78 |
-| Total methods: | 78 |
-| Method coverage: | 100% (78 of 78) |
+| Covered methods: | 101 |
+| Total methods: | 104 |
+| Method coverage: | 97.1% (101 of 104) |
 
 |**Name**|**Covered**|**Uncovered**|**Coverable**|**Total**|**Line coverage**|**Covered**|**Total**|**Branch coverage**|**Covered**|**Total**|**Method coverage**|
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-|**UnityUtils**|**468**|**1**|**469**|**941**|**99.7%**|**0**|**0**|****|**78**|**78**|**100%**|
+|**UnityUtils**|**491**|**11**|**502**|**1016**|**97.8%**|**0**|**0**|****|**101**|**104**|**97.1%**|
 |UnityUtils.Extensions.ListExt|34|0|34|55|100%|0|0||2|2|100%|
 |UnityUtils.Extensions.PlayerPrefsExt|68|0|68|110|100%|0|0||8|8|100%|
 |UnityUtils.Extensions.RangeEnumerationExt|19|0|19|44|100%|0|0||6|6|100%|
@@ -29,5 +29,7 @@
 |UnityUtils.Invocation.OrderedEvent|22|0|22|81|100%|0|0||6|6|100%|
 |UnityUtils.Invocation.ReliableAction.BaseFallbackInvoker|21|0|21|41|100%|0|0||3|3|100%|
 |UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]|47|0|47|89|100%|0|0||13|13|100%|
-|UnityUtils.Invocation.ReliableAction.ReliableActionsStorage|159|1|160|236|99.3%|0|0||15|15|100%|
+|UnityUtils.Invocation.ReliableAction.ReliableActionsStorage|153|10|163|240|93.8%|0|0||14|16|87.5%|
 |UnityUtils.State.Locking.Locker|32|0|32|62|100%|0|0||6|6|100%|
+|UnityUtils.UnityApi.InMemoryPlayerPrefsUnityApi|20|0|20|45|100%|0|0||15|15|100%|
+|UnityUtils.UnityApi.PlayerPrefsUnityApi|9|1|10|26|90%|0|0||9|10|90%|
