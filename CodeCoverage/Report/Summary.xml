@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CoverageReport scope="Summary">
   <Summary>
-    <Generatedon>12/26/2026 - 07:09:51</Generatedon>
-    <Parser>MultiReportParser (102x OpenCoverParser)</Parser>
+    <Generatedon>12/26/2026 - 07:22:39</Generatedon>
+    <Parser>MultiReportParser (107x OpenCoverParser)</Parser>
     <Assemblies>1</Assemblies>
     <Classes>11</Classes>
     <Files>10</Files>
-    <Coveredlines>470</Coveredlines>
+    <Coveredlines>468</Coveredlines>
     <Uncoveredlines>1</Uncoveredlines>
-    <Coverablelines>471</Coverablelines>
-    <Totallines>865</Totallines>
+    <Coverablelines>469</Coverablelines>
+    <Totallines>863</Totallines>
     <Linecoverage>99.7</Linecoverage>
     <Coveredbranches>0</Coveredbranches>
     <Totalbranches>0</Totalbranches>
@@ -18,7 +18,7 @@
     <Methodcoverage>100</Methodcoverage>
   </Summary>
   <Coverage>
-    <Assembly name="UnityUtils" classes="11" coverage="99.7" coveredlines="470" coverablelines="471" totallines="943" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="78" totalmethods="78" methodcoverage="100">
+    <Assembly name="UnityUtils" classes="11" coverage="99.7" coveredlines="468" coverablelines="469" totallines="941" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="78" totalmethods="78" methodcoverage="100">
       <Class name="UnityUtils.Extensions.ListExt" coverage="100" coveredlines="34" coverablelines="34" totallines="55" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="2" methodcoverage="100" />
       <Class name="UnityUtils.Extensions.PlayerPrefsExt" coverage="100" coveredlines="68" coverablelines="68" totallines="110" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="8" totalmethods="8" methodcoverage="100" />
       <Class name="UnityUtils.Extensions.RangeEnumerationExt" coverage="100" coveredlines="19" coverablelines="19" totallines="44" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
@@ -29,7 +29,7 @@
       <Class name="UnityUtils.Invocation.ReliableAction.BaseFallbackInvoker" coverage="100" coveredlines="21" coverablelines="21" totallines="41" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="3" methodcoverage="100" />
       <Class name="UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]" coverage="100" coveredlines="47" coverablelines="47" totallines="89" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="13" totalmethods="13" methodcoverage="100" />
       <Class name="UnityUtils.Invocation.ReliableAction.ReliableActionsStorage" coverage="99.3" coveredlines="159" coverablelines="160" totallines="236" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="15" totalmethods="15" methodcoverage="100" />
-      <Class name="UnityUtils.State.Locking.Locker" coverage="100" coveredlines="34" coverablelines="34" totallines="64" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
+      <Class name="UnityUtils.State.Locking.Locker" coverage="100" coveredlines="32" coverablelines="32" totallines="62" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
     </Assembly>
   </Coverage>
 </CoverageReport>

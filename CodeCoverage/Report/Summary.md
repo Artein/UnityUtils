@@ -1,16 +1,16 @@
 ﻿# Summary
 |||
 |:---|:---|
-| Generated on: | 12/26/2026 - 07:09:51 |
-| Parser: | MultiReportParser (102x OpenCoverParser) |
+| Generated on: | 12/26/2026 - 07:22:39 |
+| Parser: | MultiReportParser (107x OpenCoverParser) |
 | Assemblies: | 1 |
 | Classes: | 11 |
 | Files: | 10 |
-| Covered lines: | 470 |
+| Covered lines: | 468 |
 | Uncovered lines: | 1 |
-| Coverable lines: | 471 |
-| Total lines: | 865 |
-| Line coverage: | 99.7% (470 of 471) |
+| Coverable lines: | 469 |
+| Total lines: | 863 |
+| Line coverage: | 99.7% (468 of 469) |
 | Covered branches: | 0 |
 | Total branches: | 0 |
 | Covered methods: | 78 |
@@ -19,7 +19,7 @@
 
 |**Name**|**Covered**|**Uncovered**|**Coverable**|**Total**|**Line coverage**|**Covered**|**Total**|**Branch coverage**|**Covered**|**Total**|**Method coverage**|
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-|**UnityUtils**|**470**|**1**|**471**|**943**|**99.7%**|**0**|**0**|****|**78**|**78**|**100%**|
+|**UnityUtils**|**468**|**1**|**469**|**941**|**99.7%**|**0**|**0**|****|**78**|**78**|**100%**|
 |UnityUtils.Extensions.ListExt|34|0|34|55|100%|0|0||2|2|100%|
 |UnityUtils.Extensions.PlayerPrefsExt|68|0|68|110|100%|0|0||8|8|100%|
 |UnityUtils.Extensions.RangeEnumerationExt|19|0|19|44|100%|0|0||6|6|100%|
@@ -30,4 +30,4 @@
 |UnityUtils.Invocation.ReliableAction.BaseFallbackInvoker|21|0|21|41|100%|0|0||3|3|100%|
 |UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]|47|0|47|89|100%|0|0||13|13|100%|
 |UnityUtils.Invocation.ReliableAction.ReliableActionsStorage|159|1|160|236|99.3%|0|0||15|15|100%|
-|UnityUtils.State.Locking.Locker|34|0|34|64|100%|0|0||6|6|100%|
+|UnityUtils.State.Locking.Locker|32|0|32|62|100%|0|0||6|6|100%|
