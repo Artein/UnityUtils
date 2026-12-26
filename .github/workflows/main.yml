@@ -187,14 +187,3 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "[automated commit] Update CodeCoverage results following ${{ github.sha }} commit (invoked by ${{ github.workflow }} Action)"
           git push
-
-      - name: Deploy CodeCoverage SVG badge to Gist
-        if: steps.newest.outputs.yes
-        uses: exuanbo/actions-deploy-gist@47697fceaeea2006a90594ee24eb9cd0a1121ef8 # v1.1.4
-        with:
-          token: ${{ secrets.GIST_TOKEN }}
-          gist_id: dc0873043aeff5654ce66349d38fe89d
-          gist_file_name: UnityUtils-main-coverage.svg
-          gist_description: CodeCoverage badge for the main branch of ${{ github.repository }} repository
-          file_path: CodeCoverage/Report/badge_combined.svg
-          file_type: text

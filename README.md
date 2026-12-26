@@ -1,4 +1,4 @@
 # Unity Utils
-![badge](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/Artein/1512ec4843e8dfe5a9253b9b3f5e7c63/raw/UnityUtils-main-dynamicbadge-unityversion.json)
-![badge_combined](https://gist.githubusercontent.com/Artein/dc0873043aeff5654ce66349d38fe89d/raw/UnityUtils-main-coverage.svg)
+![Minimum Unity version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FArtein%2FUnityUtils%2Fmain%2FAssets%2FScripts%2Fpackage.json&query=%24.unity&label=Unity&suffix=%2B&color=blueviolet&logo=unity)
+![Code coverage](https://artein.github.io/UnityUtils/CodeCoverage/Report/badge_combined.svg)
 <a href="https://artein.github.io/UnityUtils/CodeCoverage/Report/index.html">Full results</a>
