@@ -7,7 +7,6 @@ namespace UnityUtils.State.Locking
     public class Locker : ILocker, IDisposable
     {
         private readonly bool _lockedByDefault;
-        private DisposableAction<int> _unlockDisposableAction;
         private int _reincarnation;
         private bool _isDisposed;
         private int _locksCount;
@@ -19,13 +18,13 @@ namespace UnityUtils.State.Locking
             _lockedByDefault = lockedByDefault;
             
             _locksCount = _lockedByDefault ? 1 : 0;
-            _unlockDisposableAction = new DisposableAction<int>(Unlock, _reincarnation);
         }
     
         public IDisposable Lock()
         {
             _locksCount += 1;
-            return _unlockDisposableAction;
+            // Each lock needs its own handle, because a handle unlocks only once
+            return new DisposableAction<int>(Unlock, _reincarnation);
         }
 
         public void Reset()
@@ -33,7 +32,6 @@ namespace UnityUtils.State.Locking
             _isDisposed = false;
             _locksCount = _lockedByDefault ? 1 : 0;
             _reincarnation += 1;
-            _unlockDisposableAction = new DisposableAction<int>(Unlock, _reincarnation);
         }
     
         public void Dispose()
