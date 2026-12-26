@@ -2,15 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using JetBrains.Annotations;
-using UnityEngine;
 using UnityEngine.Assertions;
 using UnityUtils.Extensions;
+using UnityUtils.UnityApi;
 
 namespace UnityUtils.Invocation.ReliableAction
 {
-    // TODO Reformat: Extract saving/loading feature into separate interfaces (PlayerPrefs not the only option)
     public class ReliableActionsStorage : IReliableActionsStorage
     {
+        private readonly IPlayerPrefsUnityApi _playerPrefs;
         private readonly List<IReliableAction> _newActions;
         private readonly List<int> _newActionsSaveSlots;
         private readonly List<Guid> _fallbackActionGuids; // can be indexed by save slots
@@ -22,8 +22,13 @@ namespace UnityUtils.Invocation.ReliableAction
 
         public IReadOnlyList<IReliableAction> NewActions => _newActions;
 
-        public ReliableActionsStorage(int capacity = 10)
+        public ReliableActionsStorage(int capacity = 10) : this(new PlayerPrefsUnityApi(), capacity)
         {
+        }
+
+        public ReliableActionsStorage(IPlayerPrefsUnityApi playerPrefs, int capacity = 10)
+        {
+            _playerPrefs = playerPrefs;
             _newActions = new List<IReliableAction>(capacity);
             _newActionsSaveSlots = new List<int>(capacity);
             _slottedBaseSaveKeys = new List<string>(capacity);
@@ -36,9 +41,9 @@ namespace UnityUtils.Invocation.ReliableAction
         {
             var saveSlot = AddNewAction(action);
 
-            PlayerPrefs.SetInt(CountSaveKey, _fallbackActionGuids.Count);
+            _playerPrefs.SetInt(CountSaveKey, _fallbackActionGuids.Count);
             SaveAction(saveSlot, action);
-            PlayerPrefs.Save();
+            _playerPrefs.Save();
         }
 
         public bool Remove(IReliableAction action)
@@ -128,7 +133,7 @@ namespace UnityUtils.Invocation.ReliableAction
 
         private void DeleteAllSaves()
         {
-            PlayerPrefs.DeleteKey(CountSaveKey);
+            _playerPrefs.DeleteKey(CountSaveKey);
             
             if (_newActions.Count > 0)
             {
@@ -136,7 +141,7 @@ namespace UnityUtils.Invocation.ReliableAction
                 {
                     var saveSlot = _newActionsSaveSlots[i];
                     var guidSaveKey = GetActionSaveKey_Guid(saveSlot);
-                    PlayerPrefs.DeleteKey(guidSaveKey);
+                    _playerPrefs.DeleteKey(guidSaveKey);
                     
                     var reliableAction = _newActions[i];
                     var baseSaveKey = GetActionSaveKey_Base(saveSlot);
@@ -146,27 +151,27 @@ namespace UnityUtils.Invocation.ReliableAction
                 for (int saveSlot = 0; saveSlot < _fallbackActionGuids.Count; saveSlot += 1)
                 {
                     var guidSaveKey = GetActionSaveKey_Guid(saveSlot);
-                    PlayerPrefs.DeleteKey(guidSaveKey);
+                    _playerPrefs.DeleteKey(guidSaveKey);
                 }
             }
         }
 
         private void SaveAll()
         {
-            PlayerPrefs.SetInt(CountSaveKey, _fallbackActionGuids.Count);
+            _playerPrefs.SetInt(CountSaveKey, _fallbackActionGuids.Count);
             for (int i = 0; i < _newActions.Count; i += 1)
             {
                 var action = _newActions[i];
                 var saveSlot = _newActionsSaveSlots[i];
                 SaveAction(saveSlot, action);
             }
-            PlayerPrefs.Save();
+            _playerPrefs.Save();
         }
 
         private void SaveAction(int saveSlot, [NotNull] IReliableAction action)
         {
             var typeGuidSaveKey = GetActionSaveKey_Guid(saveSlot);
-            PlayerPrefsExt.SetGuid(typeGuidSaveKey, action.TypeGuid);
+            _playerPrefs.SetString(typeGuidSaveKey, action.TypeGuid.ToString(PlayerPrefsExt.GuidFormat));
 
             var baseSaveKey = GetActionSaveKey_Base(saveSlot);
             action.Save(baseSaveKey);
@@ -174,7 +179,7 @@ namespace UnityUtils.Invocation.ReliableAction
 
         private void LoadAllActionGuids(out List<Guid> list)
         {
-            var actionsCount = PlayerPrefs.GetInt(CountSaveKey, defaultValue: 0);
+            var actionsCount = _playerPrefs.GetInt(CountSaveKey, defaultValue: 0);
             list = new List<Guid>(actionsCount);
             for (var saveSlot = 0; saveSlot < actionsCount; saveSlot += 1)
             {
@@ -186,10 +191,9 @@ namespace UnityUtils.Invocation.ReliableAction
         private Guid LoadActionGuid(int saveSlot)
         {
             var guidSaveKey = GetActionSaveKey_Guid(saveSlot);
-            if (PlayerPrefsExt.TryGetGuid(guidSaveKey, out var typeGuid))
+            if (Guid.TryParseExact(_playerPrefs.GetString(guidSaveKey), PlayerPrefsExt.GuidFormat, out var typeGuid))
             {
-                Assert.IsTrue(typeGuid.HasValue);
-                return typeGuid.Value;
+                return typeGuid;
             }
             
             // TODO: Missing Code coverage

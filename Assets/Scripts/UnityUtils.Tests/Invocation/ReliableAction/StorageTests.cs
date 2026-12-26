@@ -3,11 +3,13 @@ using Invocation.ReliableAction.Helpers;
 using NSubstitute;
 using NUnit.Framework;
 using UnityUtils.Invocation.ReliableAction;
+using UnityUtils.UnityApi;
 
 namespace Invocation.ReliableAction
 {
     [TestFixture] public class StorageTests
     {
+        private IPlayerPrefsUnityApi _playerPrefs;
         private IReliableActionsStorage _storage;
         private IFallbackInvoker _invoker;
         private TestsModel _testsModel;
@@ -15,17 +17,13 @@ namespace Invocation.ReliableAction
 
         [SetUp] public void OnSetUp()
         {
-            _storage = new ReliableActionsStorage();
+            _playerPrefs = new InMemoryPlayerPrefsUnityApi();
+            _storage = new ReliableActionsStorage(_playerPrefs);
             _invoker = Substitute.For<IFallbackInvoker>();
-            _testsModel = new TestsModel();
+            _testsModel = new TestsModel(_playerPrefs);
             _fallbackInstantiator = new TestsReliableActionFallbackInstantiator(_testsModel, _storage);
         }
 
-        [TearDown] public void OnTearDown()
-        {
-            _storage.Clear();
-        }
-        
         [Test] public void ReliableActionsStorage_ContainsReliableAction_AfterItWasCreated()
         {
             var reliableAction = new TestsModel_IncrementCounter_ReliableAction(_testsModel, _storage, _invoker);
@@ -83,7 +81,7 @@ namespace Invocation.ReliableAction
 
         [Test] public void ReliableActionsStorage_Remove_Method_ReturnsFalse_WhenNothingWasRemoved()
         {
-            var secondStorage = new ReliableActionsStorage();
+            var secondStorage = new ReliableActionsStorage(_playerPrefs);
             var actionFromSecondStorage = new TestsModel_IncrementCounter_ReliableAction(_testsModel, secondStorage, _invoker);
             
             var wasRemoved = _storage.Remove(actionFromSecondStorage);

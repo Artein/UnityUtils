@@ -4,23 +4,24 @@ using FluentAssertions;
 using Invocation.ReliableAction.Helpers;
 using NUnit.Framework;
 using UnityUtils.Invocation.ReliableAction;
+using UnityUtils.UnityApi;
 
 namespace Invocation.ReliableAction
 {
     [TestFixture] public class FallbackInvocationTests
     {
-        private IReliableActionsStorage _cleanupStorage;
+        private IPlayerPrefsUnityApi _playerPrefs; // Stays the same between the "app runs" of one test
 
-        [TearDown] public void TearDown()
+        [SetUp] public void SetUp()
         {
-            _cleanupStorage.Clear();
+            _playerPrefs = new InMemoryPlayerPrefsUnityApi();
         }
         
         [Test] public void FallbackInvocation_Performs()
         {
             { // First "app run"
-                var testsModel = new TestsModel();
-                var storage = new ReliableActionsStorage();
+                var testsModel = new TestsModel(_playerPrefs);
+                var storage = new ReliableActionsStorage(_playerPrefs);
                 var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
                 var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
                 var _ = new TestsModel_IncrementCounter_ReliableAction(testsModel, storage, fallbackInvoker);
@@ -29,10 +30,10 @@ namespace Invocation.ReliableAction
             }
             
             { // Consecutive "app run"
-                var testsModel = new TestsModel();
-                _cleanupStorage = new ReliableActionsStorage();
-                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, _cleanupStorage);
-                var fallbackInvoker = new TestsFallbackInvoker(_cleanupStorage, fallbackInstantiator);
+                var testsModel = new TestsModel(_playerPrefs);
+                var storage = new ReliableActionsStorage(_playerPrefs);
+                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
+                var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
 
                 fallbackInvoker.Invoke();
 
@@ -43,8 +44,8 @@ namespace Invocation.ReliableAction
         [Test] public void FallbackInvocation_DoesNotPerform_WhenNoParticularActionWasSaved()
         {
             { // First "app run"
-                var testsModel = new TestsModel();
-                var storage = new ReliableActionsStorage();
+                var testsModel = new TestsModel(_playerPrefs);
+                var storage = new ReliableActionsStorage(_playerPrefs);
                 var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
                 
                 var secondFallbackInvoker = new SecondTestsFallbackInvoker(storage, fallbackInstantiator);
@@ -54,10 +55,10 @@ namespace Invocation.ReliableAction
             }
             
             { // Consecutive "app run"
-                var testsModel = new TestsModel();
-                _cleanupStorage = new ReliableActionsStorage();
-                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, _cleanupStorage);
-                var fallbackInvoker = new TestsFallbackInvoker(_cleanupStorage, fallbackInstantiator);
+                var testsModel = new TestsModel(_playerPrefs);
+                var storage = new ReliableActionsStorage(_playerPrefs);
+                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
+                var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
 
                 fallbackInvoker.Invoke();
 
@@ -68,8 +69,8 @@ namespace Invocation.ReliableAction
         [Test] public void FallbackInvocation_Performs_InScheduledOrder()
         {
             { // First "app run"
-                var testsModel = new TestsModel();
-                var storage = new ReliableActionsStorage();
+                var testsModel = new TestsModel(_playerPrefs);
+                var storage = new ReliableActionsStorage(_playerPrefs);
                 var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
                 var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
                 var _ = new TestsModel_IncrementCounter_ReliableAction(testsModel, storage, fallbackInvoker, incrementValue: 2);
@@ -80,10 +81,10 @@ namespace Invocation.ReliableAction
             
             { // Consecutive "app run"
                 var countChanges = new List<int>(2);
-                var testsModel = new TestsModel();
-                _cleanupStorage = new ReliableActionsStorage();
-                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, _cleanupStorage);
-                var fallbackInvoker = new TestsFallbackInvoker(_cleanupStorage, fallbackInstantiator);
+                var testsModel = new TestsModel(_playerPrefs);
+                var storage = new ReliableActionsStorage(_playerPrefs);
+                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
+                var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
 
                 void CountChanged(int count) => countChanges.Add(count);
                 testsModel.CountChanged += CountChanged;
@@ -100,8 +101,8 @@ namespace Invocation.ReliableAction
         [Test] public void FallbackInvocation_Continues_EvenThoughOneOfActions_ThrowsException()
         {
             { // First "app run"
-                var testsModel = new TestsModel();
-                var storage = new ReliableActionsStorage();
+                var testsModel = new TestsModel(_playerPrefs);
+                var storage = new ReliableActionsStorage(_playerPrefs);
                 var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
                 var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
                 var _ = new TestsModel_IncrementCounter_ReliableAction(testsModel, storage, fallbackInvoker);
@@ -111,10 +112,10 @@ namespace Invocation.ReliableAction
             }
 
             { // Consecutive "app run"
-                var testsModel = new TestsModel();
-                _cleanupStorage = new ReliableActionsStorage();
-                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, _cleanupStorage);
-                var fallbackInvoker = new TestsFallbackInvoker(_cleanupStorage, fallbackInstantiator);
+                var testsModel = new TestsModel(_playerPrefs);
+                var storage = new ReliableActionsStorage(_playerPrefs);
+                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
+                var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
 
                 Action action = () => { fallbackInvoker.Invoke(); };
 
@@ -127,8 +128,8 @@ namespace Invocation.ReliableAction
         [Test] public void FallbackInvocation_StatePersists_AcrossMultipleLaunches_WhenSomeInvoker_WasNotInvoked()
         {
             { // First "app run"
-                var testsModel = new TestsModel();
-                var storage = new ReliableActionsStorage();
+                var testsModel = new TestsModel(_playerPrefs);
+                var storage = new ReliableActionsStorage(_playerPrefs);
                 var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
                 var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
                 var _ = new TestsModel_IncrementCounter_ReliableAction(testsModel, storage, fallbackInvoker);
@@ -141,8 +142,8 @@ namespace Invocation.ReliableAction
             }
             
             { // Second "app run" — only one invoker invoked
-                var testsModel = new TestsModel();
-                var storage = new ReliableActionsStorage();
+                var testsModel = new TestsModel(_playerPrefs);
+                var storage = new ReliableActionsStorage(_playerPrefs);
                 var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
                 
                 var secondFallbackInvoker = new SecondTestsFallbackInvoker(storage, fallbackInstantiator);
@@ -152,11 +153,11 @@ namespace Invocation.ReliableAction
             }
             
             { // Consecutive "app run"
-                var testsModel = new TestsModel();
-                _cleanupStorage = new ReliableActionsStorage();
-                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, _cleanupStorage);
+                var testsModel = new TestsModel(_playerPrefs);
+                var storage = new ReliableActionsStorage(_playerPrefs);
+                var fallbackInstantiator = new TestsReliableActionFallbackInstantiator(testsModel, storage);
                 
-                var fallbackInvoker = new TestsFallbackInvoker(_cleanupStorage, fallbackInstantiator);
+                var fallbackInvoker = new TestsFallbackInvoker(storage, fallbackInstantiator);
                 fallbackInvoker.Invoke();
 
                 testsModel.Count.Should().Be(1);
