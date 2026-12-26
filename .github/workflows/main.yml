@@ -2,156 +2,195 @@ name: Main
 run-name: Main
 
 on:
-  pull_request:
+  pull_request: # Never pull_request_target: it would give the Unity login to pull requests from forks
   push:
     branches: [ main ]
   workflow_dispatch:
 
-concurrency:
-  group: ${{ github.ref_name }}
-  cancel-in-progress: true
+concurrency: # Only a newer push to the same pull request replaces a waiting run. All other runs wait for their turn at the Unity seat
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: false # A cancelled run may not give its Unity seat back
 
-env:
-  UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
- 
-# GitHub currently does not support YAML anchors
-# The idea is to get rid off duplicate action usage. Using anchors setup actions with versions once and then just use across workflow 
-#cache_action_declaration: &cache_action actions/cache@v3.0.11
+permissions:
+  contents: read
 
 jobs:
   runAllTests: # Job 1
-    name: Run all tests
-    runs-on: ubuntu-20.04
-    timeout-minutes: 5
-    strategy:
-      fail-fast: false
-#      matrix: # Matrix usage is commented for single element — leads to unfinished checks in workflow
-#        os: [ ubuntu-20.04 ] # windows-2022, macos-12 — are not supported. Bug in game-ci/unity-test-runner (https://github.com/game-ci/unity-test-runner/issues/200)
+    name: Run all tests # The protection of the main branch requires this name
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency: # A Personal licence has few seats, so runs wait for each other
+      group: unity-licence
+      queue: max
+    env: # This program gets the Unity login, so a new version comes only with a reviewed change of both lines
+      CLI_VERSION: v0.1.86
+      CLI_SHA256: 2f8deb5eca9c6fc372e6453a1939c73cdd62e2b7d14aacf16c3e4f8dcdd717dc
     steps:
-      - name: Checkout repository # Step 1
-        uses: actions/checkout@v3
-        with:
-          lfs: true
-          clean: true
-          submodules: true
-          ref: ${{ github.event.pull_request.head.ref }} # On push event will be replaced with '' which is default value
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
-      - name: Create LFS files list # Step 2
-        run: git lfs ls-files -l | cut -d' ' -f1 | sort > .lfs-assets-id
-
-      - name: Restore LFS cache # Step 3
-        id: lfs-cache
-        uses: actions/cache@v3.0.11
-        with:
-          path: .git/lfs
-          key: ${{ runner.os }}-lfs-${{ hashFiles('.lfs-assets-id') }}
-
-      - name: Git LFS Pull # Step 4
+      - name: Check Unity login
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         run: |
-          git lfs pull
-          git add .
-          git reset --hard
+          if [ -z "$UNITY_EMAIL" ] || [ -z "$UNITY_PASSWORD" ]; then
+            echo "::error title=No Unity login::The tests did not run. They need the secrets UNITY_EMAIL and UNITY_PASSWORD (Settings > Secrets and variables > Actions). Pull requests from forks never get them."
+            exit 1
+          fi
 
-      - name: Restore Library cache # Step 5
-        uses: actions/cache@v3.0.11
+      - name: Make room for Unity
+        run: sudo rm -rf /usr/local/lib/android /opt/ghc /usr/share/swift
+
+      - name: Build the Unity image that hides access tokens
+        run: |
+          docker build --quiet --tag unity-without-tokens .github/unity-image
+          project="$(sed -n 's/^m_EditorVersion: //p' ProjectSettings/ProjectVersion.txt)"
+          image="$(docker run --rm unity-without-tokens cat /opt/unity/version)"
+          if [ "$project" != "$image" ]; then
+            echo "::error title=Wrong Unity image::The project needs Unity $project, but the image has $image. Change the version and the digest in .github/unity-image/Dockerfile."
+            exit 1
+          fi
+
+      # An old licensing client makes the test runner sign in through the editor, so stop before the login is used.
+      - name: Check that Unity can sign in safely
+        run: |
+          docker run --rm unity-without-tokens /opt/unity/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client --help > help.txt 2>&1 || true
+          if ! grep -q -- '--include-personal' help.txt; then
+            echo "::error title=Unsafe Unity version::This Unity version signs in through the editor. The tests did not run."
+            exit 1
+          fi
+          rm help.txt
+
+      # Not the action game-ci/unity-test-runner: it downloads the same program, but never checks it.
+      - name: Download the test runner
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/cli.tar.gz" "https://github.com/game-ci/cli/releases/download/$CLI_VERSION/game-ci-linux-x64.tar.gz"
+          echo "$CLI_SHA256  $RUNNER_TEMP/cli.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/cli"
+          tar -xzf "$RUNNER_TEMP/cli.tar.gz" -C "$RUNNER_TEMP/cli"
+
+      - name: Restore Library cache
+        uses: actions/cache@v6
         with:
           path: Library
-          key: Library-run-tests
-          restore-keys: |
-            Library-run-tests
-            Library-
+          key: library-${{ hashFiles('ProjectSettings/ProjectVersion.txt', 'Packages/packages-lock.json') }}
 
-      - name: Checkout gh-pages branch into gh-pages directory # Step 6
-        uses: actions/checkout@v3
+      - name: Checkout gh-pages branch into gh-pages directory
+        uses: actions/checkout@v7
         with:
-          lfs: true
-          clean: true
-          submodules: true
           ref: gh-pages
           path: gh-pages
 
-      - name: Copy CodeCoverage directory to the root # Step 7. It will be updated with new results and create coverage history
-        run: cp -R gh-pages/CodeCoverage .
+      - name: Restore CodeCoverage history # Only the history, so that an old report never looks like a new one
+        run: |
+          mkdir CodeCoverage
+          if [ -d gh-pages/CodeCoverage/Report-history ]; then mv gh-pages/CodeCoverage/Report-history CodeCoverage/; fi
+          rm -rf gh-pages
 
-      - name: Run TestFramework # Step 8
+      - name: Run TestFramework
         id: unity-test-runner
-        uses: game-ci/unity-test-runner@v2.1.0
-        with:
-          testMode: all
-          githubToken: ${{ secrets.GITHUB_TOKEN }}
-          checkName: Test Results
-          coverageOptions: 'generateHtmlReport;generateHtmlReportHistory;generateBadgeReport;generateAdditionalMetrics;generateTestReferences;assemblyFilters:+UnityUtils'
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        # The image is built above and hides access tokens in the log
+        run: >
+          "$RUNNER_TEMP/cli/game-ci" test --docker --dockerShmSize=1025m --engine=unity
+          --customImage=unity-without-tokens
+          "--testPlatforms=playmode;editmode;COMBINE_RESULTS"
+          --artifactsPath=artifacts
+          "--coverageOptions=generateHtmlReport;generateHtmlReportHistory;generateBadgeReport;generateAdditionalMetrics;generateTestReferences;assemblyFilters:+UnityUtils"
 
-      - name: Zip CodeCoverage results # Step 9
-        run: zip -r CodeCoverage.zip ${{ steps.unity-test-runner.outputs.coveragePath }} -x ".git/*" ".github/*"
+      - name: Show failed tests
+        if: failure() && steps.unity-test-runner.outcome == 'failure'
+        shell: python
+        run: |
+          import glob, xml.etree.ElementTree as ET
+          escape = lambda text: text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          for path in glob.glob("artifacts/**/*.xml", recursive=True):
+              for test in ET.parse(path).iter("test-case"):
+                  if test.get("result") == "Failed":
+                      print(f"::error title=Failed test::{escape(test.get('fullname'))}%0A{escape(test.findtext('failure/message') or '')}")
 
-      - name: Upload TestFramework results # Step 10
-        if: always()
-        uses: actions/upload-artifact@v3.1.1
+      - name: Check the test results # Unity can end without an error when no test ran, or when a whole group failed after its tests
+        shell: python
+        run: |
+          import glob, sys, xml.etree.ElementTree as ET
+          results = [node for path in glob.glob("artifacts/**/*.xml", recursive=True) for node in ET.parse(path).iter() if node.get("result")]
+          passed = [node for node in results if node.tag == "test-case" and node.get("result") == "Passed"]
+          failed = [node.get("fullname") or node.tag for node in results if node.get("result").startswith("Failed")]
+          print(f"{len(passed)} tests passed")
+          if failed:
+              sys.exit(f"::error title=Failed tests::{', '.join(failed)}")
+          if not passed:
+              sys.exit("::error title=No tests::No test ran")
+
+      - name: Upload TestFramework results
+        if: always() && steps.unity-test-runner.outcome != 'skipped'
+        uses: actions/upload-artifact@v7
         with:
           name: Test results
-          path: ${{ steps.unity-test-runner.outputs.artifactsPath }}
+          path: artifacts
 
-      - name: Upload CodeCoverage results # Step 11
-        if: always()
-        uses: actions/upload-artifact@v3.1.1
+      - name: Check CodeCoverage results
+        run: test -s CodeCoverage/Report/index.html && test -s CodeCoverage/Report/badge_combined.svg
+
+      - name: Upload CodeCoverage results
+        uses: actions/upload-artifact@v7
         with:
           name: CodeCoverage results
-          path: CodeCoverage.zip
-
-#      - name: Deploy Unity version dynamic badge
-#        uses: schneegans/dynamic-badges-action@v1.6.0
-#        with:
-#          auth: ${{ secrets.GIST_TOKEN }}
-#          gistID: 1512ec4843e8dfe5a9253b9b3f5e7c63
-#          filename: UnityUtils-main-dynamicbadge-unityversion.json
-#          label: Unity
-#          message: 2021.3
-#          color: blueviolet
-#          logoSvg: <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Unity</title><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></svg>
+          path: CodeCoverage
+          if-no-files-found: error
 
   deployCodeCoverageResults: # Job 2
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: runAllTests
     name: Deploy CodeCoverage results
-    runs-on: ubuntu-latest
-    timeout-minutes: 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency: # One at a time, so that an older run never publishes after a newer one
+      group: coverage
+      queue: max
+    permissions:
+      contents: write # Pushes to gh-pages
     steps:
-      - name: Checkout repository # Step 1
-        uses: actions/checkout@v3
+      - name: Is this still the newest commit? # An old run that is repeated must not replace newer results
+        id: newest
+        run: |
+          newest="$(git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" refs/heads/main | cut -f1)"
+          test -n "$newest"
+          if [ "$newest" = "$GITHUB_SHA" ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; else echo "::notice::main has a newer commit, so nothing is published"; fi
+
+      - name: Checkout gh-pages branch
+        if: steps.newest.outputs.yes
+        uses: actions/checkout@v7
         with:
-          lfs: true
-          clean: true
-          submodules: true
           ref: gh-pages
 
-      - name: Download CodeCoverage results # Step 2
-        uses: actions/download-artifact@v3.0.1
+      - name: Remove old CodeCoverage results # But keep the history, which a newer run may have extended
+        if: steps.newest.outputs.yes
+        run: find CodeCoverage -mindepth 1 -maxdepth 1 ! -name Report-history -exec rm -rf {} +
+
+      - name: Download CodeCoverage results
+        if: steps.newest.outputs.yes
+        uses: actions/download-artifact@v8
         with:
           name: CodeCoverage results
+          path: CodeCoverage
 
-      - name: Unzip CodeCoverage results # Step 3
-        run: unzip -o CodeCoverage.zip
-
-      - name: Remove CodeCoverage.zip # Step 4
-        run: rm CodeCoverage.zip
-
-      - name: Check for modified files # Step 5
-        id: checkCodeCoverageFiles
-        run: echo "$( if [ $(git status --porcelain | wc -l) ]; then echo "modified=true"; else echo "modified=false"; fi )" >> $GITHUB_OUTPUT
-
-      - name: Commit CodeCoverage results # Step 6
-        if: success() && steps.checkCodeCoverageFiles.outputs.modified == 'true'
+      - name: Commit CodeCoverage results
+        if: steps.newest.outputs.yes
         run: |
-          git config --global user.name '${{ github.actor }}'
-          git config --global user.email '${{ github.actor }}@users.noreply.github.com'
-          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add CodeCoverage
-          git commit -m "[automated commit] Update CodeCoverage results following ${{ github.event.push.after }} commit after PR merge (invoked by ${{ github.workflow }} Action)"
+          git diff --cached --quiet && exit 0
+          git commit -m "[automated commit] Update CodeCoverage results following ${{ github.sha }} commit (invoked by ${{ github.workflow }} Action)"
           git push
 
-      - name: Deploy CodeCoverage SVG badge to Gist # Step 7
-        uses: exuanbo/actions-deploy-gist@v1.1.4
+      - name: Deploy CodeCoverage SVG badge to Gist
+        if: steps.newest.outputs.yes
+        uses: exuanbo/actions-deploy-gist@47697fceaeea2006a90594ee24eb9cd0a1121ef8 # v1.1.4
         with:
           token: ${{ secrets.GIST_TOKEN }}
           gist_id: dc0873043aeff5654ce66349d38fe89d
