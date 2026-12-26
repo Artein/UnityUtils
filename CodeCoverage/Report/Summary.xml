@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CoverageReport scope="Summary">
   <Summary>
-    <Generatedon>12/26/2026 - 10:17:01</Generatedon>
+    <Generatedon>12/26/2026 - 10:30:30</Generatedon>
     <Parser>MultiReportParser (147x OpenCoverParser)</Parser>
     <Assemblies>1</Assemblies>
     <Classes>13</Classes>
     <Files>12</Files>
-    <Coveredlines>491</Coveredlines>
-    <Uncoveredlines>11</Uncoveredlines>
-    <Coverablelines>502</Coverablelines>
-    <Totallines>938</Totallines>
-    <Linecoverage>97.8</Linecoverage>
+    <Coveredlines>529</Coveredlines>
+    <Uncoveredlines>13</Uncoveredlines>
+    <Coverablelines>542</Coverablelines>
+    <Totallines>1025</Totallines>
+    <Linecoverage>97.6</Linecoverage>
     <Coveredbranches>0</Coveredbranches>
     <Totalbranches>0</Totalbranches>
     <Coveredmethods>101</Coveredmethods>
@@ -18,20 +18,20 @@
     <Methodcoverage>97.1</Methodcoverage>
   </Summary>
   <Coverage>
-    <Assembly name="UnityUtils" classes="13" coverage="97.8" coveredlines="491" coverablelines="502" totallines="1016" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="101" totalmethods="104" methodcoverage="97.1">
-      <Class name="UnityUtils.Extensions.ListExt" coverage="100" coveredlines="34" coverablelines="34" totallines="55" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="2" methodcoverage="100" />
-      <Class name="UnityUtils.Extensions.PlayerPrefsExt" coverage="100" coveredlines="68" coverablelines="68" totallines="110" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="8" totalmethods="8" methodcoverage="100" />
+    <Assembly name="UnityUtils" classes="13" coverage="97.6" coveredlines="529" coverablelines="542" totallines="1101" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="101" totalmethods="104" methodcoverage="97.1">
+      <Class name="UnityUtils.Extensions.ListExt" coverage="100" coveredlines="34" coverablelines="34" totallines="57" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="2" methodcoverage="100" />
+      <Class name="UnityUtils.Extensions.PlayerPrefsExt" coverage="100" coveredlines="68" coverablelines="68" totallines="114" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="8" totalmethods="8" methodcoverage="100" />
       <Class name="UnityUtils.Extensions.RangeEnumerationExt" coverage="100" coveredlines="19" coverablelines="19" totallines="44" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
       <Class name="UnityUtils.Invocation.DeferredInvocation" coverage="100" coveredlines="31" coverablelines="31" totallines="67" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="7" methodcoverage="100" />
-      <Class name="UnityUtils.Invocation.DisposableAction" coverage="100" coveredlines="17" coverablelines="17" totallines="78" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
-      <Class name="UnityUtils.Invocation.DisposableAction[TArgs]" coverage="100" coveredlines="18" coverablelines="18" totallines="78" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
-      <Class name="UnityUtils.Invocation.OrderedEvent" coverage="100" coveredlines="22" coverablelines="22" totallines="81" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
+      <Class name="UnityUtils.Invocation.DisposableAction" coverage="100" coveredlines="17" coverablelines="17" totallines="76" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
+      <Class name="UnityUtils.Invocation.DisposableAction[TArgs]" coverage="100" coveredlines="18" coverablelines="18" totallines="76" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
+      <Class name="UnityUtils.Invocation.OrderedEvent" coverage="100" coveredlines="22" coverablelines="22" totallines="83" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
       <Class name="UnityUtils.Invocation.ReliableAction.BaseFallbackInvoker" coverage="100" coveredlines="21" coverablelines="21" totallines="41" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="3" methodcoverage="100" />
       <Class name="UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]" coverage="100" coveredlines="47" coverablelines="47" totallines="89" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="13" totalmethods="13" methodcoverage="100" />
-      <Class name="UnityUtils.Invocation.ReliableAction.ReliableActionsStorage" coverage="93.8" coveredlines="153" coverablelines="163" totallines="240" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="14" totalmethods="16" methodcoverage="87.5" />
-      <Class name="UnityUtils.State.Locking.Locker" coverage="100" coveredlines="32" coverablelines="32" totallines="62" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
-      <Class name="UnityUtils.UnityApi.InMemoryPlayerPrefsUnityApi" coverage="100" coveredlines="20" coverablelines="20" totallines="45" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="15" totalmethods="15" methodcoverage="100" />
-      <Class name="UnityUtils.UnityApi.PlayerPrefsUnityApi" coverage="90" coveredlines="9" coverablelines="10" totallines="26" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="9" totalmethods="10" methodcoverage="90" />
+      <Class name="UnityUtils.Invocation.ReliableAction.ReliableActionsStorage" coverage="93.8" coveredlines="153" coverablelines="163" totallines="253" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="14" totalmethods="16" methodcoverage="87.5" />
+      <Class name="UnityUtils.State.Locking.Locker" coverage="100" coveredlines="32" coverablelines="32" totallines="63" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
+      <Class name="UnityUtils.UnityApi.InMemoryPlayerPrefsUnityApi" coverage="100" coveredlines="40" coverablelines="40" totallines="78" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="15" totalmethods="15" methodcoverage="100" />
+      <Class name="UnityUtils.UnityApi.PlayerPrefsUnityApi" coverage="90" coveredlines="27" coverablelines="30" totallines="60" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="9" totalmethods="10" methodcoverage="90" />
     </Assembly>
   </Coverage>
 </CoverageReport>
