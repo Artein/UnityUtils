@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Runs the Unity editor and keeps the Unity login and its access tokens out of the logs, which are public.
+# This is no protection against the project's own code: it runs in the same container as the login.
+# Only people who can push to this repository get that far. Pull requests from forks run without the login.
+[[ " $* " == *" -username "* ]] || exec env -u UNITY_EMAIL -u UNITY_PASSWORD unity-editor-original "$@"
+
+# A file instead of a pipe: a pipe would wait for programs that Unity leaves running.
+log="$(mktemp)"
+unity-editor-original "$@" > "$log" 2>&1
+code=$?
+sed -E '/access token is unavailable/I! s/(access token)[ :].*/\1 (hidden)/I' "$log"
+rm -f "$log"
+exit $code
