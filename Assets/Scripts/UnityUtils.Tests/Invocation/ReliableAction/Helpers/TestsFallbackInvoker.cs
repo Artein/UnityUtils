@@ -6,7 +6,7 @@ namespace Invocation.ReliableAction.Helpers
 {
     internal class TestsFallbackInvoker : BaseFallbackInvoker
     {
-        public TestsFallbackInvoker(IReliableActionsStorage storage, IReliableActionFallbackInstantiator instantiator) 
+        public TestsFallbackInvoker(IReliableActionsStorage storage, IReliableActionFallbackInstantiator instantiator)
             : base(storage, instantiator)
         {
         }
@@ -14,10 +14,13 @@ namespace Invocation.ReliableAction.Helpers
         protected override Dictionary<Guid, Type> SupportedActionTypesDic { get; } = new()
         {
             { TestsModel_IncrementCounter_ReliableAction.StaticTypeGuid, typeof(TestsModel_IncrementCounter_ReliableAction) },
-            { ThrowsExceptionReliableAction.StaticTypeGuid, typeof(ThrowsExceptionReliableAction) },
+            { ThrowsExceptionReliableAction.StaticTypeGuid, typeof(ThrowsExceptionReliableAction) }
         };
 
         // made public to be invoked from tests
-        public new void Invoke() => base.Invoke();
+        public new void Invoke()
+        {
+            base.Invoke();
+        }
     }
 }

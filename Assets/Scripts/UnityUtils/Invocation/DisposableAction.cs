@@ -8,9 +8,8 @@ namespace UnityUtils.Invocation
     {
         bool IsInvoked { get; }
     }
-    
-    [DebuggerDisplay("IsDisposed: {IsInvoked} | " +
-                     "_action: {_action == null ? null : _action.Target+\"___\"+_action.Method}")]
+
+    [DebuggerDisplay("IsDisposed: {IsInvoked} | " + "_action: {_action == null ? null : _action.Target+\"___\"+_action.Method}")]
     public class DisposableAction : IDisposableAction
     {
         private readonly Action _action;
@@ -29,7 +28,7 @@ namespace UnityUtils.Invocation
         {
             IsInvoked = false;
         }
-    
+
         public void Dispose()
         {
             if (CanBeInvoked)
@@ -39,21 +38,20 @@ namespace UnityUtils.Invocation
             }
         }
     }
-    
-    [DebuggerDisplay("IsDisposed: {IsInvoked} | " +
-                     "_action: {_action == null ? null : _action.Target+\"___\"+_action.Method} | " +
-                     "_args: {_args}")]
-    public class DisposableAction<TArgs> : IDisposableAction 
+
+    [DebuggerDisplay(
+        "IsDisposed: {IsInvoked} | " + "_action: {_action == null ? null : _action.Target+\"___\"+_action.Method} | " + "_args: {_args}")]
+    public class DisposableAction<TArgs> : IDisposableAction
         where TArgs : struct
     {
         private readonly Action<TArgs> _action;
         private readonly TArgs _args;
         private readonly bool _actionInvocationOnce;
-        
+
         private bool CanBeInvoked => !_actionInvocationOnce || !IsInvoked;
-        
+
         public bool IsInvoked { get; private set; }
-            
+
         public DisposableAction([NotNull] Action<TArgs> action, TArgs args, bool actionInvocationOnce = true)
         {
             _action = action;
@@ -65,7 +63,7 @@ namespace UnityUtils.Invocation
         {
             IsInvoked = false;
         }
-        
+
         public void Dispose()
         {
             if (CanBeInvoked)

@@ -9,7 +9,7 @@ namespace UnityUtils.Invocation.ReliableAction
         void Add([NotNull] IReliableAction action);
         bool Remove([NotNull] IReliableAction action);
         void Clear();
-        
+
         [MustUseReturnValue]
         IList<IReliableAction> CreateAndTake([NotNull] IFallbackInvoker invoker, IReliableActionFallbackInstantiator instantiator);
     }

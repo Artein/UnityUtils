@@ -8,24 +8,25 @@ namespace UnityUtils.Examples.Extensions
         public RangeEnumerationExamples()
         {
             // 1. Fixed range with variable as right bound. Prints from [5; 20]
-            int length = 20;
+            var length = 20;
+
             foreach (var i in 5..length)
             {
                 UnityEngine.Debug.Log(i);
             }
-            
+
             // 2. Backward range. Prints from [10; 5]
             foreach (var i in 10..5)
             {
                 UnityEngine.Debug.Log(i);
             }
-            
+
             // 3. Left bound open range. Starts always from 0. Prints from [0; 10]
             foreach (var i in ..10)
             {
                 UnityEngine.Debug.Log(i);
             }
-            
+
             // 4. Right bound open range. Throws NotSupportedException
             try
             {
@@ -39,7 +40,7 @@ namespace UnityUtils.Examples.Extensions
                 Console.WriteLine(e);
                 throw;
             }
-            
+
             // 5. Fixed indexer. Prints from [0; 10]
             foreach (var i in 10)
             {

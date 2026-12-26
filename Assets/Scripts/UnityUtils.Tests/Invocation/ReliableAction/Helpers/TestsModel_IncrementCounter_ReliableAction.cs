@@ -6,7 +6,8 @@ namespace Invocation.ReliableAction.Helpers
 {
     internal sealed class TestsModel_IncrementCounter_ReliableAction : BaseReliableAction<TestsModel_IncrementCounter_ReliableAction.Args>
     {
-        public TestsModel_IncrementCounter_ReliableAction(TestsModel testsModel, IReliableActionsStorage storage, IFallbackInvoker invoker, bool isFallbackInvocation = false, int incrementValue = DefaultIncrementValue) 
+        public TestsModel_IncrementCounter_ReliableAction(TestsModel testsModel, IReliableActionsStorage storage, IFallbackInvoker invoker,
+            bool isFallbackInvocation = false, int incrementValue = DefaultIncrementValue)
             : base(storage, invoker, isFallbackInvocation, new Args { PlayerPrefs = testsModel.PlayerPrefs, IncrementValue = incrementValue })
         {
             _testsModel = testsModel;
@@ -37,7 +38,7 @@ namespace Invocation.ReliableAction.Helpers
         protected override void OnConstructing(Args args)
         {
             base.OnConstructing(args);
-            
+
             _playerPrefs = args.PlayerPrefs;
             IncrementValue = args.IncrementValue;
         }
@@ -47,8 +48,11 @@ namespace Invocation.ReliableAction.Helpers
             _testsModel.Count += IncrementValue;
         }
 
-        private static string GetIncrementValueSaveId(string saveKey) => $"{saveKey}_{nameof(IncrementValue)}";
-        
+        private static string GetIncrementValueSaveId(string saveKey)
+        {
+            return $"{saveKey}_{nameof(IncrementValue)}";
+        }
+
         public struct Args
         {
             public IPlayerPrefsUnityApi PlayerPrefs;

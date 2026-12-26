@@ -17,13 +17,13 @@ namespace UnityUtils.Invocation.ReliableAction
             _instantiator = instantiator;
             _storage = storage;
         }
-        
+
         protected void Invoke()
         {
             var actions = _storage.CreateAndTake(this, _instantiator);
             Assert.IsNotNull(actions);
-            
-            for (int i = 0; i < actions.Count; i += 1)
+
+            for (var i = 0; i < actions.Count; i += 1)
             {
                 // For now, I don't want to break iteration over all actions even though one of them is failed (throws exception)
                 try

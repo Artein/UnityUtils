@@ -14,9 +14,10 @@ namespace UnityUtils.Extensions
             }
 
             var valueStr = PlayerPrefs.GetString(key);
+
             if (!bool.TryParse(valueStr, out var parsedValue))
             {
-                Debug.LogError($"{nameof(PlayerPrefsExt.TryGetBool)}: Could not parse loaded string ({valueStr})");
+                Debug.LogError($"{nameof(TryGetBool)}: Could not parse loaded string ({valueStr})");
                 value = null;
                 return false;
             }
@@ -39,9 +40,10 @@ namespace UnityUtils.Extensions
             }
 
             var timeSpanStr = PlayerPrefs.GetString(key);
+
             if (!TimeSpan.TryParse(timeSpanStr, out var parsedTimeSpan))
             {
-                Debug.LogError($"{nameof(PlayerPrefsExt.TryGetTimeSpan)}: Could not parse loaded string ({timeSpanStr})");
+                Debug.LogError($"{nameof(TryGetTimeSpan)}: Could not parse loaded string ({timeSpanStr})");
                 value = null;
                 return false;
             }
@@ -64,9 +66,10 @@ namespace UnityUtils.Extensions
             }
 
             var ticksStr = PlayerPrefs.GetString(key);
+
             if (!long.TryParse(ticksStr, out var ticks))
             {
-                Debug.LogError($"{nameof(PlayerPrefsExt.TryGetDateTime)}: Could not parse loaded string ({ticksStr})");
+                Debug.LogError($"{nameof(TryGetDateTime)}: Could not parse loaded string ({ticksStr})");
                 value = null;
                 return false;
             }
@@ -89,9 +92,10 @@ namespace UnityUtils.Extensions
             }
 
             var guidStr = PlayerPrefs.GetString(key);
+
             if (!Guid.TryParseExact(guidStr, GuidFormat, out var parsedGuid))
             {
-                Debug.LogError($"{nameof(PlayerPrefsExt.TryGetGuid)}: Could not parse loaded string ({guidStr})");
+                Debug.LogError($"{nameof(TryGetGuid)}: Could not parse loaded string ({guidStr})");
                 value = null;
                 return false;
             }

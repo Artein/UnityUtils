@@ -11,7 +11,7 @@ namespace UnityUtils.Examples.Invocation
         private class NumbersStorage
         {
             private readonly List<int> _numbers = new();
-            
+
             [MustUseReturnValue]
             public IDisposable Store(int number)
             {
@@ -36,7 +36,7 @@ namespace UnityUtils.Examples.Invocation
             using (numbersStorage.Store(5))
             {
             }
-            
+
             handle.Dispose();
         }
     }
