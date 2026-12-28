@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using FluentAssertions;
 using NUnit.Framework;
@@ -25,12 +26,13 @@ namespace TestHelpers
         private GameObject _events, _canvas;
         private InputSystemUIInputModule _module;
         private int _clicks;
-        private InputDevice[] _before;
+        private Pointer _pointer;
+        private readonly List<InputDevice> _added = new List<InputDevice>();
 
         [SetUp]
         public void MakeAButton()
         {
-            _before = InputSystem.devices.ToArray();
+            _pointer = Pointer.current;
             _events = new GameObject("Events", typeof(EventSystem), typeof(InputSystemUIInputModule));
             _module = _events.GetComponent<InputSystemUIInputModule>();
             _canvas = new GameObject("Canvas", typeof(Canvas), typeof(GraphicRaycaster));
@@ -47,10 +49,20 @@ namespace TestHelpers
             Object.DestroyImmediate(_canvas);
             Object.DestroyImmediate(_events);
 
-            foreach (var device in InputSystem.devices.Except(_before).ToArray())
+            foreach (var device in _added)
             {
                 InputSystem.RemoveDevice(device);
             }
+
+            _added.Clear();
+            if (_pointer != null && _pointer.added) _pointer.MakeCurrent();
+        }
+
+        private T Add<T>() where T : InputDevice
+        {
+            var device = InputSystem.AddDevice<T>();
+            _added.Add(device);
+            return device;
         }
 
         private static Vector2 Middle => new Vector2(Screen.width, Screen.height) / 2f;
@@ -83,7 +95,7 @@ namespace TestHelpers
         [UnityTest]
         public IEnumerator Dispose_LeavesEverything_AsItWas([Values] bool enabled, [Values] bool onlyAKeyboard)
         {
-            var keyboard = InputSystem.AddDevice<Keyboard>();
+            var keyboard = Add<Keyboard>();
             var devices = InputSystem.devices.ToArray();
             var background = InputSystem.settings.backgroundBehavior;
             var actions = ActionsOfAGame();
@@ -94,20 +106,20 @@ namespace TestHelpers
             {
                 yield return null;
                 _module.enabled.Should().BeTrue();
-                actions.devices?.ToArray().Should().ContainSingle().Which.Should().BeAssignableTo<Touchscreen>();
+                actions.devices.Value.ToArray().Should().ContainSingle().Which.Should().BeAssignableTo<Touchscreen>();
             }
 
             InputSystem.devices.ToArray().Should().Equal(devices);
             InputSystem.settings.backgroundBehavior.Should().Be(background);
             _module.enabled.Should().Be(enabled);
             actions.devices.HasValue.Should().Be(onlyAKeyboard, because: "without a value, every device counts");
-            if (onlyAKeyboard) actions.devices?.ToArray().Should().Equal(keyboard);
+            if (onlyAKeyboard) actions.devices.Value.ToArray().Should().Equal(keyboard);
         }
 
         [UnityTest]
         public IEnumerator ATap_ReachesAnActionMap_WithDevicesOfItsOwn()
         {
-            var mouse = InputSystem.AddDevice<Mouse>();
+            var mouse = Add<Mouse>();
             mouse.MakeCurrent();
             var map = _module.point.action.actionMap;
             map.devices = new InputDevice[] { mouse };
@@ -119,7 +131,7 @@ namespace TestHelpers
             }
 
             _clicks.Should().Be(1);
-            map.devices?.ToArray().Should().Equal(mouse);
+            map.devices.Value.ToArray().Should().Equal(mouse);
             Pointer.current.Should().Be(mouse, because: "the touchscreen had taken its place");
         }
 
@@ -160,6 +172,19 @@ namespace TestHelpers
             Action make = () => _ = new Glass(_module);
             make.Should().Throw<InvalidOperationException>().WithMessage("*active*");
             actions.devices.HasValue.Should().BeFalse();
+            InputSystem.devices.ToArray().Should().Equal(devices);
+            InputSystem.settings.backgroundBehavior.Should().Be(background);
+        }
+
+        [UnityTest]
+        public IEnumerator AModule_WithoutActions_ChangesNothing()
+        {
+            _module.UnassignActions();
+            yield return null;
+            var devices = InputSystem.devices.ToArray();
+            var background = InputSystem.settings.backgroundBehavior;
+            Action make = () => _ = new Glass(_module);
+            make.Should().Throw<InvalidOperationException>().WithMessage("*no actions*");
             InputSystem.devices.ToArray().Should().Equal(devices);
             InputSystem.settings.backgroundBehavior.Should().Be(background);
         }

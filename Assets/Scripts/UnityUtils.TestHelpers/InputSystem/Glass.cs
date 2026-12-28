@@ -39,6 +39,13 @@ namespace UnityUtils.TestHelpers
             _enabled = _module.enabled;
             _module.enabled = true;
             _actions = _module.actionsAsset; // The module forgets it when it goes off
+
+            if (_actions == null)
+            {
+                _module.enabled = _enabled;
+                throw new InvalidOperationException($"The {nameof(InputSystemUIInputModule)} has no actions, so no touch would reach the UI");
+            }
+
             _pointer = Pointer.current;
             _unwatched = new Unwatched();
             _glass = InputSystem.AddDevice<Touchscreen>();
