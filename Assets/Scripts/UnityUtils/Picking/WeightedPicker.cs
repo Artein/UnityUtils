@@ -10,7 +10,7 @@ namespace UnityUtils.Picking
     /// </summary>
     /// <example>
     /// <code>
-    /// var words = new WeightedPicker&lt;string&gt;(new Random(), gap: 2) { "BONK!", "CLANG!", "THUD!", { "KAPOW!", 0.5 } };
+    /// var words = new WeightedPicker&lt;string&gt;(new Random(), gap: 2) { "BONK!", "CLANG!", "THUD!", { "KAPOW!", 0.5f } };
     /// var word = words.Pick();
     /// </code>
     /// </example>
@@ -18,7 +18,7 @@ namespace UnityUtils.Picking
     {
         private readonly Random _random;
         private readonly int _gap;
-        private readonly double _growth;
+        private readonly float _growth;
         private readonly List<Entry> _entries = new();
 
         public int Count => _entries.Count;
@@ -29,16 +29,16 @@ namespace UnityUtils.Picking
         /// What an item gains with every pick that it waits, in parts of its own weight. With 1 it is twice as likely after one pick and three
         /// times after two. With 0 waiting changes nothing.
         /// </param>
-        public WeightedPicker(Random random, int gap = 1, double growth = 1.0)
+        public WeightedPicker(Random random, int gap = 1, float growth = 1f)
         {
             _random = random ?? throw new ArgumentNullException(nameof(random));
             _gap = Gap(gap);
-            _growth = growth >= 0.0 && !double.IsInfinity(growth) ? growth : throw new ArgumentOutOfRangeException(nameof(growth), growth, "Not below 0");
+            _growth = growth >= 0f && !float.IsInfinity(growth) ? growth : throw new ArgumentOutOfRangeException(nameof(growth), growth, "Not below 0");
         }
 
         /// <param name="item">What can be picked. Every item is there only once. To make it more likely, give it a larger weight.</param>
         /// <param name="weight">How likely the item is beside the others: with 2 it starts with twice the chance of an item with 1.</param>
-        public void Add(T item, double weight = 1.0)
+        public void Add(T item, float weight = 1f)
         {
             Add(item, weight, _gap);
         }
@@ -46,9 +46,9 @@ namespace UnityUtils.Picking
         /// <param name="item">What can be picked. Every item is there only once. To make it more likely, give it a larger weight.</param>
         /// <param name="weight">How likely the item is beside the others: with 2 it starts with twice the chance of an item with 1.</param>
         /// <param name="gap">How many others have to come before this item can come again, if it differs from the rest.</param>
-        public void Add(T item, double weight, int gap)
+        public void Add(T item, float weight, int gap)
         {
-            if (!(weight > 0.0) || double.IsInfinity(weight)) throw new ArgumentOutOfRangeException(nameof(weight), weight, "Above 0");
+            if (!(weight > 0f) || float.IsInfinity(weight)) throw new ArgumentOutOfRangeException(nameof(weight), weight, "Above 0");
 
             foreach (var entry in _entries)
             {
@@ -128,13 +128,13 @@ namespace UnityUtils.Picking
 
         private double Chance(Entry entry)
         {
-            return entry.Weight * (1.0 + _growth * entry.Waited);
+            return entry.Weight * (1.0 + (double)_growth * entry.Waited); // In double, no float is too large for the sum.
         }
 
         private sealed class Entry
         {
             public readonly T Item;
-            public readonly double Weight;
+            public readonly float Weight;
             public readonly int Gap;
 
             /// <summary>How many others still have to come before it can be picked.</summary>
@@ -143,7 +143,7 @@ namespace UnityUtils.Picking
             /// <summary>For how many picks it could have come and did not.</summary>
             public long Waited;
 
-            public Entry(T item, double weight, int gap)
+            public Entry(T item, float weight, int gap)
             {
                 Item = item;
                 Weight = weight;

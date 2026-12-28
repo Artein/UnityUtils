@@ -13,7 +13,7 @@ namespace Picking
         private const string Letters = "ABCDEFG";
 
         [Test]
-        public void NothingComesTwiceInARow([Values(2, 3, 7)] int count, [Values(0.0, 1.0, 10.0)] double growth)
+        public void NothingComesTwiceInARow([Values(2, 3, 7)] int count, [Values(0f, 1f, 10f)] float growth)
         {
             var picks = Picks(Filled(new WeightedPicker<char>(new Random(1), growth: growth), count), 2000);
 
@@ -32,7 +32,7 @@ namespace Picking
         [Test]
         public void AnItemCanHaveAGapOfItsOwn()
         {
-            var picker = new WeightedPicker<char>(new Random(3)) { { 'R', 4.0, 0 }, 'U', 'N', 'S' };
+            var picker = new WeightedPicker<char>(new Random(3)) { { 'R', 4f, 0 }, 'U', 'N', 'S' };
             var picks = Picks(picker, 2000);
 
             Repeated(picks).Should().Equal('R');
@@ -57,10 +57,18 @@ namespace Picking
         [Test]
         public void AnItemWithTwiceTheWeightComesTwiceAsOften()
         {
-            var picks = Picks(new WeightedPicker<char>(new Random(6), gap: 0, growth: 0.0) { 'A', { 'B', 2.0 }, 'C' }, 20000);
+            var picks = Picks(new WeightedPicker<char>(new Random(6), gap: 0, growth: 0f) { 'A', { 'B', 2f }, 'C' }, 20000);
 
             picks.Count(p => p == 'B').Should().BeInRange(9700, 10300);
             picks.Count(p => p == 'A').Should().BeInRange(4700, 5300);
+        }
+
+        [Test]
+        public void NoWeightIsTooLargeOrTooSmall([Values(float.Epsilon, float.MaxValue)] float weight, [Values(0f, float.MaxValue)] float growth)
+        {
+            var picks = Picks(new WeightedPicker<char>(new Random(15), gap: 0, growth) { { 'A', weight }, { 'B', weight } }, 20000);
+
+            picks.Count(p => p == 'A').Should().BeInRange(9700, 10300);
         }
 
         [Test]
@@ -93,8 +101,8 @@ namespace Picking
         [Test]
         public void WithGrowthNothingStaysAwayForLong()
         {
-            var without = Picks(Filled(new WeightedPicker<char>(new Random(7), growth: 0.0), Letters.Length), 5000);
-            var with = Picks(Filled(new WeightedPicker<char>(new Random(7), growth: 1.0), Letters.Length), 5000);
+            var without = Picks(Filled(new WeightedPicker<char>(new Random(7), growth: 0f), Letters.Length), 5000);
+            var with = Picks(Filled(new WeightedPicker<char>(new Random(7), growth: 1f), Letters.Length), 5000);
 
             LongestGap(with).Should().BeLessThan(LongestGap(without) / 2);
         }
@@ -111,7 +119,7 @@ namespace Picking
         [Test]
         public void LuckAtItsLimitPicksTheLastItem()
         {
-            var picker = new WeightedPicker<char>(new Luck { Value = 1.0 }) { { 'A', 0.1 }, { 'B', 0.2 }, { 'C', 0.3 } };
+            var picker = new WeightedPicker<char>(new Luck { Value = 1.0 }) { { 'A', 0.1f }, { 'B', 0.2f }, { 'C', 0.3f } };
 
             picker.Pick().Should().Be('C');
         }
@@ -119,7 +127,7 @@ namespace Picking
         [Test]
         public void ItKnowsItsItems()
         {
-            var picker = new WeightedPicker<char>(new Random(9)) { 'A', { 'B', 2.0 } };
+            var picker = new WeightedPicker<char>(new Random(9)) { 'A', { 'B', 2f } };
 
             picker.Should().Equal('A', 'B');
             picker.Count.Should().Be(2);
@@ -144,7 +152,7 @@ namespace Picking
         }
 
         [Test]
-        public void AWeightIsAboveZero([Values(0.0, -1.0, double.NaN, double.PositiveInfinity)] double weight)
+        public void AWeightIsAboveZero([Values(0f, -1f, float.NaN, float.PositiveInfinity)] float weight)
         {
             Action add = () => new WeightedPicker<char>(new Random(12)).Add('A', weight);
 
@@ -152,7 +160,7 @@ namespace Picking
         }
 
         [Test]
-        public void AGrowthIsNotBelowZero([Values(-0.1, double.NaN, double.PositiveInfinity)] double growth)
+        public void AGrowthIsNotBelowZero([Values(-0.1f, float.NaN, float.PositiveInfinity)] float growth)
         {
             Action create = () => _ = new WeightedPicker<char>(new Random(13), growth: growth);
 
@@ -163,7 +171,7 @@ namespace Picking
         public void AGapIsNotBelowZero()
         {
             Action create = () => _ = new WeightedPicker<char>(new Random(14), gap: -1);
-            Action add = () => new WeightedPicker<char>(new Random(14)).Add('A', weight: 1.0, gap: -1);
+            Action add = () => new WeightedPicker<char>(new Random(14)).Add('A', weight: 1f, gap: -1);
 
             create.Should().Throw<ArgumentOutOfRangeException>();
             add.Should().Throw<ArgumentOutOfRangeException>();
