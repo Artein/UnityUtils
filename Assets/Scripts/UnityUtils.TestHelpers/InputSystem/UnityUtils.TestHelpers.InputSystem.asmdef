@@ -1,0 +1,32 @@
+{
+    "name": "UnityUtils.TestHelpers.InputSystem",
+    "rootNamespace": "UnityUtils.TestHelpers",
+    "references": [
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INPUT_SYSTEM",
+        "UNITY_UGUI",
+        "UNITY_EDITOR || UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "1.4.0",
+            "define": "UNITY_INPUT_SYSTEM"
+        },
+        {
+            "name": "com.unity.ugui",
+            "expression": "1.0.0",
+            "define": "UNITY_UGUI"
+        }
+    ],
+    "noEngineReferences": false
+}
