@@ -24,7 +24,7 @@ namespace Audio
             for (var sample = Limiter.Free + 0.05f; sample < 1.6f; sample += 0.05f)
             {
                 var bent = Limiter.Bend(sample);
-                bent.Should().BeGreaterThan(before).And.BeLessThan(sample);
+                bent.Should().BeGreaterThan(before).And.BeLessThan(sample).And.BeLessThan(1f);
                 Limiter.Bend(-sample).Should().Be(-bent);
                 before = bent;
             }
