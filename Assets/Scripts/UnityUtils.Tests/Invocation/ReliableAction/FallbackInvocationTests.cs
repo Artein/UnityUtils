@@ -11,7 +11,7 @@ namespace Invocation.ReliableAction
     [TestFixture]
     public class FallbackInvocationTests
     {
-        private IPlayerPrefsUnityApi _playerPrefs; // Stays the same between the "app runs" of one test
+        private InMemoryPlayerPrefsUnityApi _playerPrefs; // Stays the same between the "app runs" of one test
 
         [SetUp]
         public void SetUp()
@@ -185,6 +185,163 @@ namespace Invocation.ReliableAction
 
                 testsModel.Count.Should().Be(1);
                 Assertion.Expect_LogException_NotImplementedException();
+            }
+        }
+
+        [Test]
+        public void FallbackInvocation_Performs_AfterEarlierActionWasRemoved()
+        {
+            {
+                // First "app run"
+                var run = new AppRun(_playerPrefs);
+                var action = run.CreateIncrementAction(incrementValue: 2);
+                run.CreateIncrementAction(incrementValue: 3);
+
+                action.Cancel();
+            }
+
+            {
+                // Consecutive "app run"
+                var run = new AppRun(_playerPrefs);
+
+                run.Invoker.Invoke();
+
+                run.CountChanges.Should().Equal(3);
+            }
+        }
+
+        [Test]
+        public void FallbackInvocation_Performs_InScheduledOrder_AfterMiddleActionWasRemoved_AndAnotherAdded()
+        {
+            {
+                // First "app run"
+                var run = new AppRun(_playerPrefs);
+                run.CreateIncrementAction(incrementValue: 2);
+                var action = run.CreateIncrementAction(incrementValue: 3);
+                run.CreateIncrementAction(incrementValue: 4);
+
+                action.Cancel();
+                run.CreateIncrementAction(incrementValue: 5);
+            }
+
+            {
+                // Consecutive "app run"
+                var run = new AppRun(_playerPrefs);
+
+                run.Invoker.Invoke();
+
+                run.CountChanges.Should().Equal(2, 6, 11);
+            }
+        }
+
+        [Test]
+        public void FallbackInvocation_Performs_ForActionFromPreviousRun_AfterNewActionWasRemoved()
+        {
+            {
+                // First "app run"
+                var run = new AppRun(_playerPrefs);
+                run.CreateIncrementAction(incrementValue: 2);
+            }
+
+            {
+                // Second "app run" — no invoker invoked
+                var run = new AppRun(_playerPrefs);
+                var action = run.CreateIncrementAction(incrementValue: 3);
+
+                action.Cancel();
+            }
+
+            {
+                // Consecutive "app run"
+                var run = new AppRun(_playerPrefs);
+
+                run.Invoker.Invoke();
+
+                run.CountChanges.Should().Equal(2);
+            }
+        }
+
+        [Test]
+        public void FallbackInvocation_Performs_ForLaterAction_AfterAnotherInvoker_TookEarlierOne()
+        {
+            {
+                // First "app run"
+                var run = new AppRun(_playerPrefs);
+                var _ = new EmptyReliableAction(run.Storage, run.SecondInvoker);
+                run.CreateIncrementAction(incrementValue: 3);
+            }
+
+            {
+                // Second "app run" — only one invoker invoked
+                var run = new AppRun(_playerPrefs);
+
+                run.SecondInvoker.Invoke();
+            }
+
+            {
+                // Consecutive "app run"
+                var run = new AppRun(_playerPrefs);
+
+                run.Storage.CreateAndTake(run.SecondInvoker, run.Instantiator).Should().BeEmpty();
+                run.Invoker.Invoke();
+
+                run.CountChanges.Should().Equal(3);
+            }
+        }
+
+        [Test]
+        public void FallbackInvocation_DoesNotPerform_AfterStorageWasCleared()
+        {
+            {
+                // First "app run"
+                var run = new AppRun(_playerPrefs);
+                run.CreateIncrementAction(incrementValue: 2);
+            }
+
+            {
+                // Second "app run" — clears the action of the first one and its own
+                var run = new AppRun(_playerPrefs);
+                run.CreateIncrementAction(incrementValue: 3);
+
+                run.Storage.Clear();
+
+                run.Storage.NewActions.Should().BeEmpty();
+                _playerPrefs.HasUnsavedChanges.Should().BeFalse();
+            }
+
+            {
+                // Consecutive "app run"
+                var run = new AppRun(_playerPrefs);
+
+                run.Invoker.Invoke();
+
+                run.CountChanges.Should().BeEmpty();
+            }
+        }
+
+        private class AppRun
+        {
+            private readonly TestsModel _testsModel;
+
+            public ReliableActionsStorage Storage { get; }
+            public TestsReliableActionFallbackInstantiator Instantiator { get; }
+            public TestsFallbackInvoker Invoker { get; }
+            public SecondTestsFallbackInvoker SecondInvoker { get; }
+            public List<int> CountChanges { get; } = new();
+
+            public AppRun(IPlayerPrefsUnityApi playerPrefs)
+            {
+                _testsModel = new TestsModel(playerPrefs);
+                _testsModel.CountChanged += CountChanges.Add;
+                Storage = new ReliableActionsStorage(playerPrefs);
+                Instantiator = new TestsReliableActionFallbackInstantiator(_testsModel, Storage);
+                Invoker = new TestsFallbackInvoker(Storage, Instantiator);
+                SecondInvoker = new SecondTestsFallbackInvoker(Storage, Instantiator);
+            }
+
+            public TestsModel_IncrementCounter_ReliableAction CreateIncrementAction(int incrementValue)
+            {
+                return new TestsModel_IncrementCounter_ReliableAction(_testsModel, Storage, Invoker, incrementValue: incrementValue);
             }
         }
     }
