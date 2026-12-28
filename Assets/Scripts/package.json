@@ -7,10 +7,12 @@
   },
   "displayName": "Unity Utils",
   "unity": "6000.3",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Utilitarian scripts for Unity-based projects",
   "keywords": [ "version" ],
   "license": "MIT",
   "category": "Utilities",
-  "dependencies": {}
+  "dependencies": {
+    "com.unity.modules.audio": "1.0.0"
+  }
 }
