@@ -11,9 +11,12 @@ namespace UnityUtils.Invocation.ReliableAction
     public class ReliableActionsStorage : IReliableActionsStorage
     {
         private readonly IPlayerPrefsUnityApi _playerPrefs;
-        private readonly List<IReliableAction> _newActions;
-        private readonly List<int> _newActionsSaveSlots;
-        private readonly List<Guid> _fallbackActionGuids; // can be indexed by save slots
+        private readonly List<IReliableAction> _newActions; // saved in the slots after _fallbackActionGuids
+
+        // Type-guids of actions from previous runs, indexed by save slots. A removed action leaves a free slot (null), because
+        // the data of the actions after it can't be moved: only an action itself knows what it saved
+        private readonly List<Guid?> _fallbackActionGuids;
+
         private const string BaseSaveKey = "UU_ReliableActionsStorage";
         private const string CountSaveKey = BaseSaveKey + "_Count";
         private readonly List<string> _slottedBaseSaveKeys;
@@ -30,7 +33,6 @@ namespace UnityUtils.Invocation.ReliableAction
         {
             _playerPrefs = playerPrefs;
             _newActions = new List<IReliableAction>(capacity);
-            _newActionsSaveSlots = new List<int>(capacity);
             _slottedBaseSaveKeys = new List<string>(capacity);
             _slottedGuidSaveKeys = new List<string>(capacity);
 
@@ -39,10 +41,11 @@ namespace UnityUtils.Invocation.ReliableAction
 
         public void Add(IReliableAction action)
         {
-            var saveSlot = AddNewAction(action);
+            Assert.IsFalse(_newActions.Contains(action));
+            _newActions.Add(action);
 
-            _playerPrefs.SetInt(CountSaveKey, _fallbackActionGuids.Count);
-            SaveAction(saveSlot, action);
+            SaveSlotsCount();
+            SaveAction(GetNewActionSaveSlot(_newActions.Count - 1), action);
             _playerPrefs.Save();
         }
 
@@ -55,126 +58,129 @@ namespace UnityUtils.Invocation.ReliableAction
                 return false;
             }
 
-            // TODO Performance: Find better way instead of re-saving everything. Any IO is super slow
-            DeleteAllSaves();
-
-            {
-                RemoveNewActionAt(index);
-            }
-
-            SaveAll();
+            // TODO Performance: Find better way instead of re-saving all new actions. Any IO is super slow
+            DeleteNewActionsSaves();
+            _newActions.RemoveAt(index);
+            SaveNewActions();
             return true;
         }
 
         public void Clear()
         {
-            DeleteAllSaves();
+            DeleteNewActionsSaves();
             _newActions.Clear();
-            _newActionsSaveSlots.Clear();
+
+            // The data of these actions stays until another action overwrites it, see _fallbackActionGuids
+            for (var saveSlot = 0; saveSlot < _fallbackActionGuids.Count; saveSlot += 1)
+            {
+                _playerPrefs.DeleteKey(GetActionSaveKey_Guid(saveSlot));
+            }
+
             _fallbackActionGuids.Clear();
+            _playerPrefs.DeleteKey(CountSaveKey);
+            _playerPrefs.Save();
         }
 
         public IList<IReliableAction> CreateAndTake(IFallbackInvoker invoker, IReliableActionFallbackInstantiator instantiator)
         {
             var takenActions = new List<IReliableAction>();
+            var takenSaveSlots = new List<int>();
 
-            // TODO Performance: Find better way instead of re-saving everything. Any IO is super slow
-            DeleteAllSaves();
-
+            // 1. Load actions from previous runs, supported by invoker via comparing type-guids.
+            // Nothing is removed until all of them are loaded, so an exception here loses no action
+            for (var saveSlot = 0; saveSlot < _fallbackActionGuids.Count; saveSlot += 1)
             {
-                // 1. Add newly added actions first
-                for (var i = _newActions.Count - 1; i >= 0; i -= 1)
+                var typeGuid = _fallbackActionGuids[saveSlot];
+
+                if (typeGuid.HasValue && invoker.SupportedActionTypes.TryGetValue(typeGuid.Value, out var actionType))
                 {
-                    var action = _newActions[i];
-
-                    if (ReferenceEquals(action.FallbackInvoker, invoker))
-                    {
-                        takenActions.Add(action);
-                        RemoveNewActionAt(i);
-                    }
-                }
-
-                // 2. Find actions supported by invoker via comparing type-guids
-                for (var i = _fallbackActionGuids.Count - 1; i >= 0; i -= 1)
-                {
-                    var typeGuid = _fallbackActionGuids[i];
-
-                    if (invoker.SupportedActionTypes.TryGetValue(typeGuid, out var actionType))
-                    {
-                        var action = instantiator.Instantiate(actionType);
-                        var baseSaveKey = GetActionSaveKey_Base(i);
-                        action.Load(baseSaveKey);
-                        takenActions.Add(action);
-                        _fallbackActionGuids.RemoveAt(i);
-                    }
+                    var action = instantiator.Instantiate(actionType);
+                    action.Load(GetActionSaveKey_Base(saveSlot));
+                    takenActions.Add(action);
+                    takenSaveSlots.Add(saveSlot);
                 }
             }
 
-            SaveAll();
+            // TODO Performance: Find better way instead of re-saving all new actions. Any IO is super slow
+            DeleteNewActionsSaves();
 
-            takenActions.Reverse_NoHeapAlloc();
+            for (var i = 0; i < takenSaveSlots.Count; i += 1)
+            {
+                RemoveFallbackAction(takenSaveSlots[i], takenActions[i]);
+            }
+
+            TrimFreeSaveSlots();
+
+            // 2. Take newly added actions, they were scheduled after those from previous runs
+            foreach (var action in _newActions)
+            {
+                if (ReferenceEquals(action.FallbackInvoker, invoker))
+                {
+                    takenActions.Add(action);
+                }
+            }
+
+            _newActions.RemoveAll(action => ReferenceEquals(action.FallbackInvoker, invoker));
+            SaveNewActions();
 
             return takenActions;
         }
 
-        /// <returns> Save slot of the fallback actions </returns>
-        private int AddNewAction(IReliableAction action)
+        private int GetNewActionSaveSlot(int index)
         {
-            Assert.IsFalse(_newActions.Contains(action));
-            Assert.AreEqual(_newActions.Count, _newActionsSaveSlots.Count);
-            var saveSlot = _fallbackActionGuids.Count;
-
-            _newActions.Add(action);
-            _fallbackActionGuids.Add(action.TypeGuid);
-            _newActionsSaveSlots.Add(saveSlot);
-            return saveSlot;
+            return _fallbackActionGuids.Count + index;
         }
 
-        private void RemoveNewActionAt(int index)
+        private void RemoveFallbackAction(int saveSlot, [NotNull] IReliableAction action)
         {
-            _newActions.RemoveAt(index);
-            var saveSlot = _newActionsSaveSlots[index];
-            _newActionsSaveSlots.RemoveAt(index);
-            _fallbackActionGuids.RemoveAt(saveSlot);
-        }
+            _fallbackActionGuids[saveSlot] = null;
+            _playerPrefs.DeleteKey(GetActionSaveKey_Guid(saveSlot));
 
-        private void DeleteAllSaves()
-        {
-            _playerPrefs.DeleteKey(CountSaveKey);
-
-            if (_newActions.Count > 0)
+            // The action is already loaded, so failing to clean up after it must not stop it or the others from being invoked
+            try
             {
-                for (var i = _newActions.Count - 1; i >= 0; i -= 1)
-                {
-                    var saveSlot = _newActionsSaveSlots[i];
-                    var guidSaveKey = GetActionSaveKey_Guid(saveSlot);
-                    _playerPrefs.DeleteKey(guidSaveKey);
-
-                    var reliableAction = _newActions[i];
-                    var baseSaveKey = GetActionSaveKey_Base(saveSlot);
-                    reliableAction.DeleteSave(baseSaveKey);
-                }
-
-                for (var saveSlot = 0; saveSlot < _fallbackActionGuids.Count; saveSlot += 1)
-                {
-                    var guidSaveKey = GetActionSaveKey_Guid(saveSlot);
-                    _playerPrefs.DeleteKey(guidSaveKey);
-                }
+                action.DeleteSave(GetActionSaveKey_Base(saveSlot));
+            }
+            catch (Exception exception) // hide and just log exception
+            {
+                UnityEngine.Debug.LogException(exception);
             }
         }
 
-        private void SaveAll()
+        /// <summary> Moves the save slots of new actions, so call it only while they are not saved </summary>
+        private void TrimFreeSaveSlots()
         {
-            _playerPrefs.SetInt(CountSaveKey, _fallbackActionGuids.Count);
+            while (_fallbackActionGuids.Count > 0 && !_fallbackActionGuids[^1].HasValue)
+            {
+                _fallbackActionGuids.RemoveAt(_fallbackActionGuids.Count - 1);
+            }
+        }
+
+        private void DeleteNewActionsSaves()
+        {
+            for (var i = 0; i < _newActions.Count; i += 1)
+            {
+                var saveSlot = GetNewActionSaveSlot(i);
+                _playerPrefs.DeleteKey(GetActionSaveKey_Guid(saveSlot));
+                _newActions[i].DeleteSave(GetActionSaveKey_Base(saveSlot));
+            }
+        }
+
+        private void SaveNewActions()
+        {
+            SaveSlotsCount();
 
             for (var i = 0; i < _newActions.Count; i += 1)
             {
-                var action = _newActions[i];
-                var saveSlot = _newActionsSaveSlots[i];
-                SaveAction(saveSlot, action);
+                SaveAction(GetNewActionSaveSlot(i), _newActions[i]);
             }
 
             _playerPrefs.Save();
+        }
+
+        private void SaveSlotsCount()
+        {
+            _playerPrefs.SetInt(CountSaveKey, _fallbackActionGuids.Count + _newActions.Count);
         }
 
         private void SaveAction(int saveSlot, [NotNull] IReliableAction action)
@@ -186,21 +192,26 @@ namespace UnityUtils.Invocation.ReliableAction
             action.Save(baseSaveKey);
         }
 
-        private void LoadAllActionGuids(out List<Guid> list)
+        private void LoadAllActionGuids(out List<Guid?> list)
         {
-            var actionsCount = _playerPrefs.GetInt(CountSaveKey, defaultValue: 0);
-            list = new List<Guid>(actionsCount);
+            var slotsCount = _playerPrefs.GetInt(CountSaveKey, defaultValue: 0);
+            list = new List<Guid?>(slotsCount);
 
-            for (var saveSlot = 0; saveSlot < actionsCount; saveSlot += 1)
+            for (var saveSlot = 0; saveSlot < slotsCount; saveSlot += 1)
             {
-                var action = LoadActionGuid(saveSlot);
-                list.Add(action);
+                list.Add(LoadActionGuid(saveSlot));
             }
         }
 
-        private Guid LoadActionGuid(int saveSlot)
+        /// <returns> Null when the slot is free </returns>
+        private Guid? LoadActionGuid(int saveSlot)
         {
             var guidSaveKey = GetActionSaveKey_Guid(saveSlot);
+
+            if (!_playerPrefs.HasKey(guidSaveKey))
+            {
+                return null;
+            }
 
             if (Guid.TryParseExact(_playerPrefs.GetString(guidSaveKey), PlayerPrefsExt.GuidFormat, out var typeGuid))
             {
