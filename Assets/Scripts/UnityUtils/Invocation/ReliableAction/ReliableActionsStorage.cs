@@ -14,7 +14,8 @@ namespace UnityUtils.Invocation.ReliableAction
         private readonly List<IReliableAction> _newActions; // saved in the slots after _fallbackActionGuids
 
         // Type-guids of actions from previous runs, indexed by save slots. A removed action leaves a free slot (null), because
-        // the data of the actions after it can't be moved: only an action itself knows what it saved
+        // the data of the actions after it can't be moved: only an action itself knows what it saved.
+        // Free slots go away as soon as no action from a previous run is saved after them
         private readonly List<Guid?> _fallbackActionGuids;
 
         private const string BaseSaveKey = "UU_ReliableActionsStorage";
