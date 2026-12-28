@@ -20,6 +20,8 @@ namespace UnityUtils.TestHelpers
         private readonly bool _enabled;
         private readonly InputActionAsset _actions;
         private readonly InputDevice[] _devices;
+        private readonly (InputActionMap map, InputDevice[] devices)[] _ownDevices;
+        private readonly Pointer _pointer;
         private readonly Unwatched _unwatched;
         private readonly Touchscreen _glass;
 
@@ -31,20 +33,25 @@ namespace UnityUtils.TestHelpers
             if (_module == null)
                 throw new InvalidOperationException($"The scene needs an {nameof(InputSystemUIInputModule)}, or no touch would reach the UI");
 
+            if (!_module.gameObject.activeInHierarchy)
+                throw new InvalidOperationException($"The object of the {nameof(InputSystemUIInputModule)} is not active, so no touch would reach the UI");
+
             _enabled = _module.enabled;
             _module.enabled = true;
             _actions = _module.actionsAsset; // The module forgets it when it goes off
-
-            if (_actions == null)
-            {
-                _module.enabled = _enabled;
-                throw new InvalidOperationException($"The {nameof(InputSystemUIInputModule)} has no actions. Is its object active?");
-            }
-
+            _pointer = Pointer.current;
             _unwatched = new Unwatched();
             _glass = InputSystem.AddDevice<Touchscreen>();
+            var only = new InputDevice[] { _glass }; // A mouse that moves would win over the finger
             _devices = _actions.devices?.ToArray(); // A copy, because the next line writes into the same list
-            _actions.devices = new InputDevice[] { _glass }; // A mouse that moves would win over the finger
+            _actions.devices = only;
+            // An action map can have devices of its own, which count more than those of the asset
+            _ownDevices = _actions.actionMaps.Where(m => !m.devices.Value.SequenceEqual(only)).Select(m => (m, m.devices.Value.ToArray())).ToArray();
+
+            foreach (var (map, _) in _ownDevices)
+            {
+                map.devices = only;
+            }
         }
 
         /// <param name="at"> In pixels of the screen, from its bottom left </param>
@@ -58,6 +65,13 @@ namespace UnityUtils.TestHelpers
         {
             InputSystem.RemoveDevice(_glass);
             _unwatched.Dispose();
+            if (_pointer != null && _pointer.added) _pointer.MakeCurrent();
+
+            foreach (var (map, devices) in _ownDevices)
+            {
+                map.devices = devices;
+            }
+
             // Without the cast, null would become an empty list, and then no device at all would count
             var before = _devices != null ? new ReadOnlyArray<InputDevice>(_devices) : (ReadOnlyArray<InputDevice>?)null;
             // The test may have taken the scene away already, and the actions can live longer than it

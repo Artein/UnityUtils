@@ -25,10 +25,12 @@ namespace TestHelpers
         private GameObject _events, _canvas;
         private InputSystemUIInputModule _module;
         private int _clicks;
+        private InputDevice[] _before;
 
         [SetUp]
         public void MakeAButton()
         {
+            _before = InputSystem.devices.ToArray();
             _events = new GameObject("Events", typeof(EventSystem), typeof(InputSystemUIInputModule));
             _module = _events.GetComponent<InputSystemUIInputModule>();
             _canvas = new GameObject("Canvas", typeof(Canvas), typeof(GraphicRaycaster));
@@ -44,6 +46,11 @@ namespace TestHelpers
         {
             Object.DestroyImmediate(_canvas);
             Object.DestroyImmediate(_events);
+
+            foreach (var device in InputSystem.devices.Except(_before).ToArray())
+            {
+                InputSystem.RemoveDevice(device);
+            }
         }
 
         private static Vector2 Middle => new Vector2(Screen.width, Screen.height) / 2f;
@@ -95,7 +102,25 @@ namespace TestHelpers
             _module.enabled.Should().Be(enabled);
             actions.devices.HasValue.Should().Be(onlyAKeyboard, because: "without a value, every device counts");
             if (onlyAKeyboard) actions.devices?.ToArray().Should().Equal(keyboard);
-            InputSystem.RemoveDevice(keyboard);
+        }
+
+        [UnityTest]
+        public IEnumerator ATap_ReachesAnActionMap_WithDevicesOfItsOwn()
+        {
+            var mouse = InputSystem.AddDevice<Mouse>();
+            mouse.MakeCurrent();
+            var map = _module.point.action.actionMap;
+            map.devices = new InputDevice[] { mouse };
+
+            using (var glass = new Glass())
+            {
+                yield return null;
+                yield return Tap(glass, Middle);
+            }
+
+            _clicks.Should().Be(1);
+            map.devices?.ToArray().Should().Equal(mouse);
+            Pointer.current.Should().Be(mouse, because: "the touchscreen had taken its place");
         }
 
         [UnityTest]
@@ -130,9 +155,11 @@ namespace TestHelpers
         {
             var devices = InputSystem.devices.ToArray();
             var background = InputSystem.settings.backgroundBehavior;
+            var actions = ActionsOfAGame();
             _events.SetActive(false);
             Action make = () => _ = new Glass(_module);
             make.Should().Throw<InvalidOperationException>().WithMessage("*active*");
+            actions.devices.HasValue.Should().BeFalse();
             InputSystem.devices.ToArray().Should().Equal(devices);
             InputSystem.settings.backgroundBehavior.Should().Be(background);
         }
