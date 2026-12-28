@@ -48,18 +48,18 @@ namespace TestHelpers
 
         private static Vector2 Middle => new Vector2(Screen.width, Screen.height) / 2f;
 
+        // The actions that the module makes for itself do not outlive it, but those of a game do
+        private InputActionAsset ActionsOfAGame()
+        {
+            return _module.actionsAsset = Object.Instantiate(_module.actionsAsset);
+        }
+
         private static IEnumerator Tap(Glass glass, Vector2 at)
         {
             glass.Touch(TouchPhase.Began, at);
             yield return null;
             glass.Touch(TouchPhase.Ended, at);
             yield return null;
-        }
-
-        // A module that is off has no actions
-        private InputDevice[] HeardByTheModule()
-        {
-            return _module.actionsAsset != null ? _module.actionsAsset.devices?.ToArray() : null;
         }
 
         [UnityTest]
@@ -74,34 +74,67 @@ namespace TestHelpers
         }
 
         [UnityTest]
-        public IEnumerator Dispose_LeavesEverything_AsItWas([Values] bool enabled)
+        public IEnumerator Dispose_LeavesEverything_AsItWas([Values] bool enabled, [Values] bool onlyAKeyboard)
         {
+            var keyboard = InputSystem.AddDevice<Keyboard>();
             var devices = InputSystem.devices.ToArray();
             var background = InputSystem.settings.backgroundBehavior;
+            var actions = ActionsOfAGame();
+            if (onlyAKeyboard) actions.devices = new InputDevice[] { keyboard };
             _module.enabled = enabled;
-            var heard = HeardByTheModule();
 
             using (new Glass(_module))
             {
                 yield return null;
                 _module.enabled.Should().BeTrue();
-                HeardByTheModule().Should().ContainSingle().Which.Should().BeAssignableTo<Touchscreen>();
+                actions.devices?.ToArray().Should().ContainSingle().Which.Should().BeAssignableTo<Touchscreen>();
             }
 
             InputSystem.devices.ToArray().Should().Equal(devices);
             InputSystem.settings.backgroundBehavior.Should().Be(background);
             _module.enabled.Should().Be(enabled);
-            HeardByTheModule().Should().Equal(heard);
+            actions.devices.HasValue.Should().Be(onlyAKeyboard, because: "without a value, every device counts");
+            if (onlyAKeyboard) actions.devices?.ToArray().Should().Equal(keyboard);
+            InputSystem.RemoveDevice(keyboard);
         }
 
         [UnityTest]
         public IEnumerator Dispose_Works_WhenTheSceneIsGone()
         {
+            var devices = InputSystem.devices.ToArray();
+            var background = InputSystem.settings.backgroundBehavior;
+            var actions = ActionsOfAGame();
             var glass = new Glass();
             Object.DestroyImmediate(_events);
             yield return null;
             glass.Dispose();
-            InputSystem.devices.OfType<Touchscreen>().Should().BeEmpty();
+            InputSystem.devices.ToArray().Should().Equal(devices);
+            InputSystem.settings.backgroundBehavior.Should().Be(background);
+            actions.devices.HasValue.Should().BeFalse(because: "the next scene can use the same actions");
+        }
+
+        [UnityTest]
+        public IEnumerator Dispose_Works_WhenTheTestSwitchedTheModuleOff()
+        {
+            var actions = ActionsOfAGame();
+            var glass = new Glass();
+            _module.enabled = false;
+            yield return null;
+            glass.Dispose();
+            actions.devices.HasValue.Should().BeFalse();
+            _module.enabled.Should().BeTrue();
+        }
+
+        [Test]
+        public void AModule_OnAnInactiveObject_ChangesNothing()
+        {
+            var devices = InputSystem.devices.ToArray();
+            var background = InputSystem.settings.backgroundBehavior;
+            _events.SetActive(false);
+            Action make = () => _ = new Glass(_module);
+            make.Should().Throw<InvalidOperationException>().WithMessage("*active*");
+            InputSystem.devices.ToArray().Should().Equal(devices);
+            InputSystem.settings.backgroundBehavior.Should().Be(background);
         }
 
         [Test]

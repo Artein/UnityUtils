@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -17,7 +18,8 @@ namespace UnityUtils.TestHelpers
     {
         private readonly InputSystemUIInputModule _module;
         private readonly bool _enabled;
-        private readonly ReadOnlyArray<InputDevice>? _devices;
+        private readonly InputActionAsset _actions;
+        private readonly InputDevice[] _devices;
         private readonly Unwatched _unwatched;
         private readonly Touchscreen _glass;
 
@@ -29,12 +31,20 @@ namespace UnityUtils.TestHelpers
             if (_module == null)
                 throw new InvalidOperationException($"The scene needs an {nameof(InputSystemUIInputModule)}, or no touch would reach the UI");
 
-            _unwatched = new Unwatched();
-            _glass = InputSystem.AddDevice<Touchscreen>();
             _enabled = _module.enabled;
             _module.enabled = true;
-            _devices = _module.actionsAsset.devices;
-            _module.actionsAsset.devices = new InputDevice[] { _glass }; // A mouse that moves would win over the finger
+            _actions = _module.actionsAsset; // The module forgets it when it goes off
+
+            if (_actions == null)
+            {
+                _module.enabled = _enabled;
+                throw new InvalidOperationException($"The {nameof(InputSystemUIInputModule)} has no actions. Is its object active?");
+            }
+
+            _unwatched = new Unwatched();
+            _glass = InputSystem.AddDevice<Touchscreen>();
+            _devices = _actions.devices?.ToArray(); // A copy, because the next line writes into the same list
+            _actions.devices = new InputDevice[] { _glass }; // A mouse that moves would win over the finger
         }
 
         /// <param name="at"> In pixels of the screen, from its bottom left </param>
@@ -46,15 +56,13 @@ namespace UnityUtils.TestHelpers
 
         public void Dispose()
         {
-            // The test may have taken the scene away already
-            if (_module != null)
-            {
-                _module.actionsAsset.devices = _devices;
-                _module.enabled = _enabled;
-            }
-
             InputSystem.RemoveDevice(_glass);
             _unwatched.Dispose();
+            // Without the cast, null would become an empty list, and then no device at all would count
+            var before = _devices != null ? new ReadOnlyArray<InputDevice>(_devices) : (ReadOnlyArray<InputDevice>?)null;
+            // The test may have taken the scene away already, and the actions can live longer than it
+            if (_actions != null) _actions.devices = before;
+            if (_module != null) _module.enabled = _enabled;
         }
     }
 }
