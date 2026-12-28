@@ -26,6 +26,7 @@ namespace TestHelpers
         private GameObject _events, _canvas;
         private InputSystemUIInputModule _module;
         private int _clicks;
+        private InputActionAsset _actions;
         private Pointer _pointer;
         private readonly List<InputDevice> _added = new List<InputDevice>();
 
@@ -48,6 +49,7 @@ namespace TestHelpers
         {
             Object.DestroyImmediate(_canvas);
             Object.DestroyImmediate(_events);
+            if (_actions != null) Object.DestroyImmediate(_actions);
 
             foreach (var device in _added)
             {
@@ -70,7 +72,7 @@ namespace TestHelpers
         // The actions that the module makes for itself do not outlive it, but those of a game do
         private InputActionAsset ActionsOfAGame()
         {
-            return _module.actionsAsset = Object.Instantiate(_module.actionsAsset);
+            return _module.actionsAsset = _actions = Object.Instantiate(_module.actionsAsset);
         }
 
         private static IEnumerator Tap(Glass glass, Vector2 at)
@@ -133,6 +135,34 @@ namespace TestHelpers
             _clicks.Should().Be(1);
             map.devices.Value.ToArray().Should().Equal(mouse);
             Pointer.current.Should().Be(mouse, because: "the touchscreen had taken its place");
+        }
+
+        [UnityTest]
+        public IEnumerator Dispose_LeavesNoTouchscreen_ToAPlayerInput()
+        {
+            var actions = ActionsOfAGame();
+
+            foreach (var scheme in actions.controlSchemes.ToArray())
+            {
+                actions.RemoveControlScheme(scheme.name); // Without them, a PlayerInput takes every new device that fits
+            }
+
+            var keyboard = Add<Keyboard>();
+            _events.SetActive(false);
+            _events.AddComponent<PlayerInput>().actions = actions;
+            _events.SetActive(true);
+            yield return null;
+            var devices = actions.devices.Value.ToArray();
+            devices.Should().Contain(keyboard);
+
+            using (var glass = new Glass())
+            {
+                yield return null;
+                yield return Tap(glass, Middle);
+            }
+
+            _clicks.Should().Be(1);
+            actions.devices.Value.ToArray().Should().Equal(devices);
         }
 
         [UnityTest]

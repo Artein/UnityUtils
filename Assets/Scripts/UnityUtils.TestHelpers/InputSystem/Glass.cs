@@ -47,13 +47,15 @@ namespace UnityUtils.TestHelpers
             }
 
             _pointer = Pointer.current;
+            // Copies, because the lists are written into below. They come first, because a PlayerInput takes a new touchscreen at once
+            _devices = _actions.devices?.ToArray();
+            var ofMaps = _actions.actionMaps.Select(m => (map: m, devices: m.devices?.ToArray())).ToArray();
             _unwatched = new Unwatched();
             _glass = InputSystem.AddDevice<Touchscreen>();
             var only = new InputDevice[] { _glass }; // A mouse that moves would win over the finger
-            _devices = _actions.devices?.ToArray(); // A copy, because the next line writes into the same list
             _actions.devices = only;
             // An action map can have devices of its own, which count more than those of the asset
-            _ownDevices = _actions.actionMaps.Where(m => !m.devices.Value.SequenceEqual(only)).Select(m => (m, m.devices.Value.ToArray())).ToArray();
+            _ownDevices = ofMaps.Where(m => !m.map.devices.Value.SequenceEqual(only)).ToArray();
 
             foreach (var (map, _) in _ownDevices)
             {
