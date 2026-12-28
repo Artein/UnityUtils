@@ -1,24 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CoverageReport scope="Summary">
   <Summary>
-    <Generatedon>12/28/2026 - 21:16:16</Generatedon>
-    <Parser>MultiReportParser (165x OpenCoverParser)</Parser>
+    <Generatedon>12/28/2026 - 23:38:39</Generatedon>
+    <Parser>MultiReportParser (189x OpenCoverParser)</Parser>
     <Assemblies>1</Assemblies>
-    <Classes>14</Classes>
-    <Files>13</Files>
-    <Coveredlines>598</Coveredlines>
-    <Uncoveredlines>7</Uncoveredlines>
-    <Coverablelines>605</Coverablelines>
-    <Totallines>1153</Totallines>
-    <Linecoverage>98.8</Linecoverage>
+    <Classes>15</Classes>
+    <Files>14</Files>
+    <Coveredlines>603</Coveredlines>
+    <Uncoveredlines>13</Uncoveredlines>
+    <Coverablelines>616</Coverablelines>
+    <Totallines>1186</Totallines>
+    <Linecoverage>97.8</Linecoverage>
     <Coveredbranches>0</Coveredbranches>
     <Totalbranches>0</Totalbranches>
-    <Coveredmethods>120</Coveredmethods>
-    <Totalmethods>122</Totalmethods>
-    <Methodcoverage>98.3</Methodcoverage>
+    <Coveredmethods>121</Coveredmethods>
+    <Totalmethods>124</Totalmethods>
+    <Methodcoverage>97.5</Methodcoverage>
   </Summary>
   <Coverage>
-    <Assembly name="UnityUtils" classes="14" coverage="98.8" coveredlines="598" coverablelines="605" totallines="1229" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="120" totalmethods="122" methodcoverage="98.3">
+    <Assembly name="UnityUtils" classes="15" coverage="97.8" coveredlines="603" coverablelines="616" totallines="1262" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="121" totalmethods="124" methodcoverage="97.5">
+      <Class name="UnityUtils.Audio.Limiter" coverage="45.4" coveredlines="5" coverablelines="11" totallines="33" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="2" methodcoverage="50" />
       <Class name="UnityUtils.Extensions.ListExt" coverage="100" coveredlines="34" coverablelines="34" totallines="57" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="2" methodcoverage="100" />
       <Class name="UnityUtils.Extensions.PlayerPrefsExt" coverage="100" coveredlines="68" coverablelines="68" totallines="114" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="8" totalmethods="8" methodcoverage="100" />
       <Class name="UnityUtils.Extensions.RangeEnumerationExt" coverage="100" coveredlines="19" coverablelines="19" totallines="44" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />

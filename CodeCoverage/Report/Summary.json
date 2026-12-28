@@ -1,24 +1,25 @@
 {
   "summary": {
-    "generatedon": "2026-12-28T21:16:16Z",
-    "parser": "MultiReportParser (165x OpenCoverParser)",
+    "generatedon": "2026-12-28T23:38:39Z",
+    "parser": "MultiReportParser (189x OpenCoverParser)",
     "assemblies": 1,
-    "classes": 14,
-    "files": 13,
-    "coveredlines": 598,
-    "uncoveredlines": 7,
-    "coverablelines": 605,
-    "totallines": 1153,
-    "linecoverage": 98.8,
+    "classes": 15,
+    "files": 14,
+    "coveredlines": 603,
+    "uncoveredlines": 13,
+    "coverablelines": 616,
+    "totallines": 1186,
+    "linecoverage": 97.8,
     "coveredbranches": 0,
     "totalbranches": 0,
-    "coveredmethods": 120,
-    "totalmethods": 122,
-    "methodcoverage": 98.3
+    "coveredmethods": 121,
+    "totalmethods": 124,
+    "methodcoverage": 97.5
  },
   "coverage": {
     "assemblies": [
-      { "name": "UnityUtils", "classes": 14, "coverage": 98.8, "coveredlines": 598, "coverablelines": 605, "totallines": 1229, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 98.3, "coveredmethods": 120, "totalmethods": 122, "classesinassembly": [
+      { "name": "UnityUtils", "classes": 15, "coverage": 97.8, "coveredlines": 603, "coverablelines": 616, "totallines": 1262, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 97.5, "coveredmethods": 121, "totalmethods": 124, "classesinassembly": [
+        { "name": "UnityUtils.Audio.Limiter", "coverage": 45.4, "coveredlines": 5, "coverablelines": 11, "totallines": 33, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 50, "coveredmethods": 1, "totalmethods": 2 },
         { "name": "UnityUtils.Extensions.ListExt", "coverage": 100, "coveredlines": 34, "coverablelines": 34, "totallines": 57, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 100, "coveredmethods": 2, "totalmethods": 2 },
         { "name": "UnityUtils.Extensions.PlayerPrefsExt", "coverage": 100, "coveredlines": 68, "coverablelines": 68, "totallines": 114, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 100, "coveredmethods": 8, "totalmethods": 8 },
         { "name": "UnityUtils.Extensions.RangeEnumerationExt", "coverage": 100, "coveredlines": 19, "coverablelines": 19, "totallines": 44, "branchcoverage": null, "coveredbranches": 0, "totalbranches": 0, "methodcoverage": 100, "coveredmethods": 6, "totalmethods": 6 },
