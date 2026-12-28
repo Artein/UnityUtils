@@ -3,6 +3,7 @@
     "rootNamespace": "",
     "references": [
         "UnityUtils",
+        "UnityUtils.TestHelpers",
         "UnityEngine.TestRunner",
         "BoundfoxStudios.FluentAssertions"
     ],
