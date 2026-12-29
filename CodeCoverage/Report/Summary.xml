@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CoverageReport scope="Summary">
   <Summary>
-    <Generatedon>12/28/2026 - 23:38:39</Generatedon>
-    <Parser>MultiReportParser (189x OpenCoverParser)</Parser>
+    <Generatedon>12/29/2026 - 06:34:40</Generatedon>
+    <Parser>MultiReportParser (228x OpenCoverParser)</Parser>
     <Assemblies>1</Assemblies>
-    <Classes>15</Classes>
-    <Files>14</Files>
-    <Coveredlines>603</Coveredlines>
-    <Uncoveredlines>13</Uncoveredlines>
-    <Coverablelines>616</Coverablelines>
-    <Totallines>1186</Totallines>
-    <Linecoverage>97.8</Linecoverage>
+    <Classes>16</Classes>
+    <Files>15</Files>
+    <Coveredlines>678</Coveredlines>
+    <Uncoveredlines>16</Uncoveredlines>
+    <Coverablelines>694</Coverablelines>
+    <Totallines>1340</Totallines>
+    <Linecoverage>97.6</Linecoverage>
     <Coveredbranches>0</Coveredbranches>
     <Totalbranches>0</Totalbranches>
-    <Coveredmethods>121</Coveredmethods>
-    <Totalmethods>124</Totalmethods>
-    <Methodcoverage>97.5</Methodcoverage>
+    <Coveredmethods>130</Coveredmethods>
+    <Totalmethods>134</Totalmethods>
+    <Methodcoverage>97</Methodcoverage>
   </Summary>
   <Coverage>
-    <Assembly name="UnityUtils" classes="15" coverage="97.8" coveredlines="603" coverablelines="616" totallines="1262" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="121" totalmethods="124" methodcoverage="97.5">
+    <Assembly name="UnityUtils" classes="16" coverage="97.6" coveredlines="678" coverablelines="694" totallines="1416" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="130" totalmethods="134" methodcoverage="97">
       <Class name="UnityUtils.Audio.Limiter" coverage="45.4" coveredlines="5" coverablelines="11" totallines="33" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="2" methodcoverage="50" />
       <Class name="UnityUtils.Extensions.ListExt" coverage="100" coveredlines="34" coverablelines="34" totallines="57" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="2" methodcoverage="100" />
       <Class name="UnityUtils.Extensions.PlayerPrefsExt" coverage="100" coveredlines="68" coverablelines="68" totallines="114" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="8" totalmethods="8" methodcoverage="100" />
@@ -30,6 +30,7 @@
       <Class name="UnityUtils.Invocation.ReliableAction.BaseFallbackInvoker" coverage="100" coveredlines="21" coverablelines="21" totallines="41" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="3" methodcoverage="100" />
       <Class name="UnityUtils.Invocation.ReliableAction.BaseReliableAction[T]" coverage="100" coveredlines="47" coverablelines="47" totallines="89" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="13" totalmethods="13" methodcoverage="100" />
       <Class name="UnityUtils.Invocation.ReliableAction.ReliableActionsStorage" coverage="97.5" coveredlines="159" coverablelines="163" totallines="265" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="17" totalmethods="18" methodcoverage="94.4" />
+      <Class name="UnityUtils.Picking.WeightedPicker[T]" coverage="96.1" coveredlines="75" coverablelines="78" totallines="154" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="9" totalmethods="10" methodcoverage="90" />
       <Class name="UnityUtils.State.Locking.Locker" coverage="100" coveredlines="32" coverablelines="32" totallines="63" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
       <Class name="UnityUtils.UnityApi.CarefulPlayerPrefsUnityApi" coverage="100" coveredlines="63" coverablelines="63" totallines="116" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="16" totalmethods="16" methodcoverage="100" />
       <Class name="UnityUtils.UnityApi.InMemoryPlayerPrefsUnityApi" coverage="100" coveredlines="40" coverablelines="40" totallines="78" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="15" totalmethods="15" methodcoverage="100" />
